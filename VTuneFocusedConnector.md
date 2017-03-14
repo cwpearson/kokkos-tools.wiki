@@ -75,4 +75,4 @@ Dot
 ```
 Here is a screenshot in VTune of the Bottom-up Frame/Domain view. The Kernel names are used for the domains, and individual calls with the same name are frames in that domain. Note how after an initial phase profiling halts. At the beginning of the pause the profiling tool is initialized and VTune profiling is turned off. It is turned on when the application enters either of the two matching kernels.
 
-![VTuneDomainFrame](https://github.com/kokkos/ProfilingTools/blob/master/wiki/VTuneFocusedExample.png)
+![VTuneDomainFrame](figures/VTuneFocusedExample.png)
