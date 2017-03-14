@@ -63,4 +63,4 @@ int main(int argc, char* argv[]) {
 
 And here is a screenshot in VTune of the Bottom-up Frame/Domain view. The Kernel names are used for the domains, and individual calls with the same name are frames in that domain. Note how the lambda got a compiler generated type name (Z4mainEUlRKiE_) assigned. Demangling can translate this into "main::{lambda(int const&)#1}". These lambda names are compiler depend. 
 
-![VTuneDomainFrame](https://github.com/kokkos/ProfilingTools/blob/master/wiki/VTuneProfileExample.png)
+![VTuneDomainFrame](figures/VTuneProfileExample.png)
