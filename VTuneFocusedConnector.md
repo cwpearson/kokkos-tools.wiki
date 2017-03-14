@@ -24,7 +24,7 @@ export KOKKOS_PROFILE_LIBRARY={PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_t
 ./application COMMANDS
 ```
 
-This tool additional memory footprint is dwarfed by the memory usage of VTune during profiling.   
+This tool's additional memory footprint is dwarfed by the memory usage of VTune during profiling.   
 
 ## Output
 
