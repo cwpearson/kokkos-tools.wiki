@@ -1,0 +1,66 @@
+# Kokkos Tools
+
+Kokkos Tools provide light weight profiling and debug tools, which interface with instrumentation hooks in the Kokkos runtime. Compared to 3rd party tools they provide much cleaner information: in particular they allow kernel centric analysis and they use labels provided to Kokkos objects (kernel launches and views).
+
+Under most circumstances the profiling hooks are always compiled into Kokkos executables. That means the tools work for your existing Kokkos applications, assuming that the profiling hooks version is compatible with the tools version. 
+
+## General Usage
+
+To use one of the tools you have to compile it, which generates a dynamic library. Before executing the Kokkos application you then have to set the environment variable `KOKKOS_PROFILE_LIBRARY` to point to the dynamic libary e.g. in Bash:
+```
+export KOKKOS_PROFILE_LIBRARY=${HOME}/kokkos-tools/src/tools/memory-events/kp_memory_event.so
+```
+
+Many of the tools will produce output file which utilize the hostname as well as the process id as part of the filename. 
+
+## Explicit Instrumentation
+
+One can explicitly add instrumentation to a library or an application. Currently the only hooks intended for explicit use are the Region related hooks. These use a push/pop model to mark coarser regions in your code.
+
+```C++
+void foo() {
+   Kokkos::Profiling::pushRegion("foo");
+   bar();
+   stool();
+   Kokkos::Profiling::popRegion();
+}
+```
+
+## Tools
+
+### Utilities
+
++ **[[KernelFilter|KernelFilter]]:**
+
+    A tool which is used in conjunction with analysis tools, to restrict them to a subset of the application.
+
+### Memory Analysis
++ **[[MemoryHighWater|MemoryHighWater]]:**
+
+    Outputs high water mark of memory usage of the application.
+
++ **[[MemoryUsage|MemoryUsage]]:**
+
+    Generates a per Memory Space timeline of memory utilization. 
+
++ **[[MemoryEvents|MemoryEvents]]:** 
+
+    Tool to track memory events such as allocation and deallocation. It also provides the information of the MemoryUsage tool.
+
+### Kernel Inspection
++ **[[SimpleKernelTimer|SimpleKernelTimer]]:**
+
+    Captures Basic Timing information for Kernels.
+
++ **[[KernelLogger|KernelLogger]]:**
+
+    Prints Kernel and Region events during runtime.
+
+### 3rd Party Profiling Tool Hooks
++ **[[VTuneConnector|VTuneConnector]]:**
+    
+    Provides Kernel Names to VTune, so that analysis can be performed on a per kernel base.
+
++ **[[VTuneFocusedConnector|VTuneFocusedConnector]]:**
+    
+    Like VTuneConnector but turns profiling off outside of kernels. Should be used in conjunction with the KernelFilter tool. 
