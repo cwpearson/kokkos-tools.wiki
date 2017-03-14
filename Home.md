@@ -1,12 +1,12 @@
 # Kokkos Tools
 
-Kokkos Tools provide light weight profiling and debug tools, which interface with instrumentation hooks in the Kokkos runtime. Compared to 3rd party tools they provide much cleaner information: in particular they allow kernel centric analysis and they use labels provided to Kokkos objects (kernel launches and views).
+Kokkos Tools provide a light weight set of profiling and debug utilities, which interface with instrumentation hooks built directly into the Kokkos runtime. Compared to 3rd party tools these tools can provide much cleaner, context specific information: in particular, they allow kernel centric analysis and they use labels provided to Kokkos objects (kernel launches and views).
 
-Under most circumstances the profiling hooks are always compiled into Kokkos executables. That means the tools work for your existing Kokkos applications, assuming that the profiling hooks version is compatible with the tools version. 
+Under most circumstances the profiling hooks are compiled into Kokkos executables by default. That means the tools work for your existing Kokkos applications, assuming that the profiling hooks version is compatible with the tools version. No recompilation or changes to your build procedures are required.
 
 ## General Usage
 
-To use one of the tools you have to compile it, which generates a dynamic library. Before executing the Kokkos application you then have to set the environment variable `KOKKOS_PROFILE_LIBRARY` to point to the dynamic libary e.g. in Bash:
+To use one of the tools you have to compile it, which will generate a dynamic library. Before executing the Kokkos application you then have to set the environment variable `KOKKOS_PROFILE_LIBRARY` to point to the dynamic libary e.g. in Bash:
 ```
 export KOKKOS_PROFILE_LIBRARY=${HOME}/kokkos-tools/src/tools/memory-events/kp_memory_event.so
 ```
@@ -15,7 +15,7 @@ Many of the tools will produce output file which utilize the hostname as well as
 
 ## Explicit Instrumentation
 
-One can explicitly add instrumentation to a library or an application. Currently the only hooks intended for explicit use are the Region related hooks. These use a push/pop model to mark coarser regions in your code.
+One can explicitly add instrumentation to a library or an application. Currently the only hooks intended for explicit programmer use are the Region related hooks. These use a push/pop model to mark coarser regions in your code.
 
 ```C++
 void foo() {
