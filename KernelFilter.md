@@ -10,7 +10,7 @@ Simply type "make" inside the source directory. When compiling for specific plat
 
 ## Usage
 
-This is a tool which is used only with tool chaining. The list of kernels to restrict execution to is provided via a text file which contains C++11 regular expression patterns (in ECMAScript) which matches kernel names. 
+This is a tool which is used only with tool chaining. The list of kernels to restrict execution to is provided via a text file which contains C++11 regular expression patterns (in ECMAScript: http://ecma-international.org/ecma-262/5.1/#sec-15.10) which matches kernel names. 
 
 An example of such a file named kernels.lst would be:
 ```
