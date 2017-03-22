@@ -16,13 +16,15 @@ This is a standard tool which does not yet support tool chaining. Modify your VT
 KOKKOS_PROFILE_LIBRARY={PATH_TO_TOOL_DIRECTORY}/kp_vtune_focused_connector.so
 ```
 
-When using it in conjunction with [[KernelFilter|KernelFilter]] a filter file has to provided:
+When using it in conjunction with [[KernelFilter|KernelFilter]], you must provide a filter file:
 
 ```
 export KOKKOSP_KERNEL_FILTER=kernels.lst
-export KOKKOS_PROFILE_LIBRARY={PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer.so;{PATH_TO_TOOL_DIRECTORY}/vtune-focused-connector/kp_vtune_focused_connector.so
+export KOKKOS_PROFILE_LIBRARY="{PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer.so;{PATH_TO_TOOL_DIRECTORY}"/vtune-focused-connector/kp_vtune_focused_connector.so
 ./application COMMANDS
 ```
+
+You must put double quotes around the right-hand side of the `export KOKKOS_PROFILE_LIBRARY=...` expression.  Otherwise, bash will interpret the semicolon as the end of the expression, and attempt to run the second .so file as an executable (likely resulting in a segmentation fault, as it's not a proper executable). 
 
 This tool's additional memory footprint is dwarfed by the memory usage of VTune during profiling.   
 
