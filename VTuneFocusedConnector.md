@@ -20,7 +20,7 @@ When using it in conjunction with [[KernelFilter|KernelFilter]], you must provid
 
 ```
 export KOKKOSP_KERNEL_FILTER=kernels.lst
-export KOKKOS_PROFILE_LIBRARY="{PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer.so;{PATH_TO_TOOL_DIRECTORY}"/vtune-focused-connector/kp_vtune_focused_connector.so
+export KOKKOS_PROFILE_LIBRARY="{PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer.so;{PATH_TO_TOOL_DIRECTORY}/vtune-focused-connector/kp_vtune_focused_connector.so"
 ./application COMMANDS
 ```
 
