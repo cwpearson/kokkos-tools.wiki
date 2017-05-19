@@ -1,4 +1,8 @@
 ## **[[Home|Home]]:**
+
+### Introduction
++ **[[Profiling Hooks|Profiling Hooks]]**
+
 ### Utilities
 + **[[KernelFilter|KernelFilter]]**
 
