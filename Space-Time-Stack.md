@@ -6,7 +6,7 @@ Run `make` in the tool directory. The compiler is hardcoded to `mpicxx`, and the
 
 ## Output
 
-The following is example output from the SPARTA application:
+The following is example output from this tool for a two-rank MPI job that heavily leverages Kokkos:
 
 ```
 BEGIN KOKKOS PROFILING REPORT:
