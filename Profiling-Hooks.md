@@ -1,4 +1,4 @@
-This page documents the interface between Kokkos and the profiling library. Every function prototype on this page is an interface hook. Profiling libraries may define any subset of the hooks listed here; hooks which are not defined by the library will be silently ignored by Kokkos. The hooks have C linkage, and we emphasize this with the `extern "C"` required to defined such symbols in C++. If the profiling library is written in C, the `extern "C"` should be omitted.
+This page documents the interface between Kokkos and the profiling library. Every function prototype on this page is an interface hook. Profiling libraries may define any subset of the hooks listed here; hooks which are not defined by the library will be silently ignored by Kokkos. The hooks have C linkage, and we emphasize this with the `extern "C"` required to define such symbols in C++. If the profiling library is written in C, the `extern "C"` should be omitted.
 
 ### `KokkosPDeviceInfo`
 
