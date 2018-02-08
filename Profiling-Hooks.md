@@ -83,3 +83,22 @@ extern "C" void kokkosp_deallocate_data(SpaceHandle handle, const char* name, vo
 ```
 
 This function will be called whenever a shared allocation is destroyed. The `handle` refers to the Kokkos MemorySpace where the memory resides, the `name` is the name given by the user to the `View`. The `ptr` and `size` parameters describe the block of memory as its starting pointer and size in bytes.
+
+### `kokkosp_begin_deep_copy`
+
+```cpp
+extern "C" void kokkosp_begin_deep_copy(
+    SpaceHandle dst_handle, const char* dst_name, const void* dst_ptr,
+    SpaceHandle src_handle, const char* src_name, const void* src_ptr,
+    uint64_t size);
+```
+
+This function will be called whenever a `Kokkos::deep_copy` function is called on a contiguous view (i.e. it is not a remapping operation from for example one layout to another). The `dst_handle` and `src_handle` refer to the MemorySpace of the destination and source allocations respectively. `dst_name` and `src_name` are the user provided names of the allocations, while `dst_ptr` and `src_ptr` are the respective data pointers. `size` is the size in bytes of the allocations.
+
+### `kokkosp_end_deep_copy`
+
+```cpp
+extern "C" void kokkosp_end_deep_copy();
+```
+
+This function marks the end of a `Kokkos::deep_copy` call following a `kokkosp_begind_deep_copy` call. 
