@@ -101,4 +101,50 @@ This function will be called whenever a `Kokkos::deep_copy` function is called o
 extern "C" void kokkosp_end_deep_copy();
 ```
 
-This function marks the end of a `Kokkos::deep_copy` call following a `kokkosp_begind_deep_copy` call. 
+This function marks the end of a `Kokkos::deep_copy` call following a `kokkosp_begind_deep_copy` call.
+
+### `kokkosp_create_profile_section`
+
+```cpp
+extern "C" void kokkosp_create_profile_section( const char* name, uint32_t* sec_id);
+```
+
+Create a profiling section handle. Sections can overlap with each other in contrast to Regions which behave like a stack.
+`name` is a user provided name for the section and `sec_id` is used to return a section identifier to the user. 
+Note that `sec_id` should be unique for an open section, but `name` may not be unique. Hence there may be multiple
+sections with the same `name`.
+ 
+### `kokkosp_start_profile_section`
+
+```cpp
+extern "C" void kokkosp_start_profile_section( uint32_t sec_id);
+```
+
+Start a profiling section using a previously created section id. 
+A profiling section can be started multiple times, assuming it was first stopped each time.
+
+### `kokkosp_stop_profile_section`
+
+```cpp
+extern "C" void kokkosp_stop_profile_section( uint32_t sec_id);
+``` 
+
+Stop a profiling section using a previously created section id. 
+
+### `kokkosp_destroy_profile_section`
+
+```cpp
+extern "C" void kokkosp_dstroy_profile_section( uint32_t sec_id);
+``` 
+
+Destroy a previously created profiling section.
+
+### `kokkosp_profile_event` 
+
+```cpp
+extern "C" void kokkosp_profile_event( const char* name );
+``` 
+
+Marks an event during an application with a user provided `name`.
+
+
