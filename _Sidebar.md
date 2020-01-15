@@ -9,7 +9,7 @@
 ### Memory Analysis
 + **[[MemoryHighWater|MemoryHighWater]]**
 + **[[MemoryUsage|MemoryUsage]]**
-+ **[[MemoryEvents|MemoryEvents]]** 
++ **[[MemoryEvents|MemoryEvents]]**
 
 ### Kernel Inspection
 + **[[Space Time Stack|Space Time Stack]]**
@@ -19,3 +19,4 @@
 ### 3rd Party Profiling Tool Hooks
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
++ **[[Timemory|Timemory]]**
