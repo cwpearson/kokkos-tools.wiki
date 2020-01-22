@@ -65,5 +65,16 @@ void foo() {
     
     Like VTuneConnector but turns profiling off outside of kernels. Should be used in conjunction with the KernelFilter tool. 
 
++ **[[Timemory|Timemory]]:**
 
+    Modular connector for accumulating timing, memory usage, hardware counters, and other various metrics.
+    Supports controlling VTune, CUDA profilers, and TAU + kernel name forwarding to VTune, NVTX, TAU,
+    Caliper, and LIKWID.
+
+    #####  If you need to write your own plug-in, this provides a straight-forward API to writing the plug-in.
+
+    Defining a timemory component will enable your plug-in to output to stdout, text, and JSON, 
+    accumulate statistics, and utilize various portable function calls for common needs w.r.t. timers,
+    resource usage, etc.
+    
 SAND2017-3786 W
