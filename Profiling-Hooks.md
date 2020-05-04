@@ -134,7 +134,7 @@ Stop a profiling section using a previously created section id.
 ### `kokkosp_destroy_profile_section`
 
 ```cpp
-extern "C" void kokkosp_dstroy_profile_section( uint32_t sec_id);
+extern "C" void kokkosp_destroy_profile_section( uint32_t sec_id);
 ``` 
 
 Destroy a previously created profiling section.
