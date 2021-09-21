@@ -26,6 +26,20 @@ extern "C" void kokkosp_init_library(int loadseq, uint64_t version, uint32_t nde
 
 This function will be called only once, prior to calling any other hooks in the profiling library. Currently the only argument which is non-zero is `version`, which will specify the version of the interface (which will allow future changes to the interface). The version is an integer encoding a date as `((year*100)+month)*100`, and the current interface version is `20150628`.
 
+### `kokkosp_print_help`
+```cpp
+kokkosp_print_help(char* progName)
+```
+
+This function will only be called at most once. If a user invokes their application with `--kokkos-tools-help`, this will be invoked, and you should print a help message detailing the options the user can pass to `--kokkos-tools-args` (displayed below)
+
+### `kokkosp_parse_args`
+```cpp
+kokkosp_parse_args(int, char**)`
+```
+
+This function will only be called once. A user may call their application with `--kokkos-tools-args=[args]`, and those args will be forwarded to your tool in this function. This can be used to configure your tool to use (or not use) certain capabilities
+
 ### `kokkosp_finalize_library`
 
 ```cpp
