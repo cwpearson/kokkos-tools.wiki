@@ -28,14 +28,14 @@ This function will be called only once, prior to calling any other hooks in the 
 
 ### `kokkosp_print_help`
 ```cpp
-kokkosp_print_help(char* progName)
+extern "C" void kokkosp_print_help(char* progName)
 ```
 
 This function will only be called at most once. If a user invokes their application with `--kokkos-tools-help`, this will be invoked, and you should print a help message detailing the options the user can pass to `--kokkos-tools-args` (displayed below)
 
 ### `kokkosp_parse_args`
 ```cpp
-kokkosp_parse_args(int, char**)`
+extern "C" void kokkosp_parse_args(int, char**)`
 ```
 
 This function will only be called once. A user may call their application with `--kokkos-tools-args=[args]`, and those args will be forwarded to your tool in this function. This can be used to configure your tool to use (or not use) certain capabilities
