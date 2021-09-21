@@ -40,9 +40,10 @@ This function will be called only once, after all other calls to profiling hooks
 extern "C" void kokkosp_begin_parallel_for(const char* name, uint32_t devid, uint64_t* kernid);
 extern "C" void kokkosp_begin_parallel_reduce(const char* name, uint32_t devid, uint64_t* kernid);
 extern "C" void kokkosp_begin_parallel_scan(const char* name, uint32_t devid, uint64_t* kernid);
+extern "C" void kokkosp_begin_fence(const char* name, uint32_t devid, uint64_t* kernid);
 ```
 
-These functions are called before their respective parallel constructs execute (`Kokkos::parallel_for`, `Kokkos::parallel_reduce`, `Kokkos::parallel_scan`). The `name` argument is the name given by the user to the parallel construct, or in the case no name was given it is the compiler-dependent type name of the functor or lambda given to the construct. Currently `devid` is always zero. `kernid` is an output variable: the profiling library assigns a value to this, and that value will be given to the corresponding `kokkosp_end_parallel_*` call at the end of the parallel construct.
+These functions are called before their respective parallel constructs execute (`Kokkos::parallel_for`, `Kokkos::parallel_reduce`, `Kokkos::parallel_scan`, `Kokkos::fence`/Kokkos::[ExecutionSpace]().fence()). The `name` argument is the name given by the user to the parallel construct, or in the case no name was given it is the compiler-dependent type name of the functor or lambda given to the construct. For fences, the name is either user-provided or derived from the type being fenced. Currently `devid` is always zero. `kernid` is an output variable: the profiling library assigns a value to this, and that value will be given to the corresponding `kokkosp_end_*` call at the end of the parallel construct or fence.
 
 ### `kokkosp_end_parallel_*`
 
@@ -50,6 +51,7 @@ These functions are called before their respective parallel constructs execute (
 extern "C" void kokkosp_end_parallel_for(uint64_t kernid);
 extern "C" void kokkosp_end_parallel_reduce(uint64_t kernid);
 extern "C" void kokkosp_end_parallel_scan(uint64_t kernid);
+extern "C" void kokkosp_end_fence(uint64_t kernid);
 ```
 
 ### `kokkosp_push_profile_region`
