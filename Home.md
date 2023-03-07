@@ -4,7 +4,7 @@ Kokkos Tools provide a light weight set of profiling and debug utilities, which 
 
 Under most circumstances the profiling hooks are compiled into Kokkos executables by default. That means the tools work for your existing Kokkos applications, assuming that the profiling hooks version is compatible with the tools version. No recompilation or changes to your build procedures are required.
 
-Note: `Kokkos_ENABLE_LIBDL` must be on to load profiling hooks dynamically. It should be on by default however.
+Note: `Kokkos_ENABLE_LIBDL` must be on to load profiling hooks dynamically. It should be on by default, however.
 
 ## General Usage
 
@@ -17,7 +17,7 @@ Many of the tools will produce an output file which uses the hostname as well as
 
 ## Explicit Instrumentation
 
-One can explicitly add instrumentation to a library or an application. Currently the only hooks intended for explicit programmer use are the Region related hooks. These use a push/pop model to mark coarser regions in your code.
+One can explicitly add instrumentation to a library or an application. Currently, the only hooks intended for explicit programmer use are the region-related and section-related hooks. These use a push/pop model to mark coarser regions in your code.
 
 ```c++
 void foo() {
