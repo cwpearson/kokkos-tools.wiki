@@ -13,7 +13,7 @@ Simply type "make" inside the source directory. When compiling for specific plat
 This is a standard tool which does not yet support tool chaining. In Bash do:
 
 ```
-export KOKKOS_PROFILE_LIBRARY={PATH_TO_TOOL_DIRECTORY}/kp_kernel_logger.so
+export KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/kp_kernel_logger.so
 ./application COMMANDS
 ```
 
