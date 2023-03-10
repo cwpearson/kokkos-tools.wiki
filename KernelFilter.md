@@ -18,7 +18,7 @@ AX(.*)
 Dot
 ```
 
-To use the KernelFilter, one now provides two tools for KOKKOS_PROFILE_LIBRARY with the kernel-filter going first.
+To use the KernelFilter, one now provides two tools for `KOKKOS_TOOLS_LIBS` with the kernel-filter going first.
 One also needs to set an environment variable pointing to the filter list. An example for this is to use it with the [[VTuneFocusedConnector|VTuneFocusedConnector]]:
 
 ```
@@ -27,7 +27,7 @@ export KOKKOS_TOOLS_LIBS="{PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer
 ./application COMMANDS
 ```
 
-You must put double quotes around the right-hand side of the `export KOKKOS_PROFILE_LIBRARY=...` expression. Otherwise, bash will interpret the semicolon as the end of the expression, and attempt to run the second .so file as an executable (likely resulting in a segmentation fault, as it's not a proper executable).
+You must put double quotes around the right-hand side of the `export KOKKOS_TOOLS_LIBS=...` expression. Otherwise, bash will interpret the semicolon as the end of the expression, and attempt to run the second .so file as an executable (likely resulting in a segmentation fault, as it's not a proper executable).
 
 This tool does not use any additional resources. 
 
