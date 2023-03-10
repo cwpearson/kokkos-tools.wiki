@@ -70,7 +70,7 @@ int main(int argc, char* argv[]) {
 This prints:
 ```
 KokkosP: Library Loaded: /home/crtrott/kokkos-tools/src/tools/kernel-logger/kp_kernel_logger.so
-KokkosP: Example Library Initialized (sequence is 0, version: 20150628)
+KokkosP: Library Initialized (sequence is 0, version: 20150628)
 KokkosP: Entering profiling region: Initialization
 KokkosP: Executing parallel-for kernel on device 0 with unique execution identifier 0
 KokkosP: Initialization
