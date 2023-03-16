@@ -20,3 +20,4 @@
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[Timemory|Timemory]]**
++ **[[nvtxConnector|nvtxConnector]]**
