@@ -24,7 +24,7 @@
 + **[[rocmConnector|rocmConnector]]**
 
 ### Automated Tuning
-+ **[[Apex|Apex]]
++ **[[Apex|Apex]]**
 
 ### Automated Analysis
-+ **[[Caliper|Caliper]]
++ **[[Caliper|Caliper]]**
