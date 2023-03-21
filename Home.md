@@ -84,12 +84,9 @@ void foo() {
 
 ### Automated Tuning
 
-Apex is a tool for automated tuning of a large variety of programming models and languages. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex) for more information. 
+* [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex): This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
 
 ### Automated Analysis
-Caliper is a tool for automated tuning of a large variety of programming models and languages. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) for more information. 
-
-[Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper)
-
+* [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper): This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
     
 SAND2017-3786 W
