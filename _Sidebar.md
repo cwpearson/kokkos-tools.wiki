@@ -21,3 +21,13 @@
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[Timemory|Timemory]]**
 + **[[nvtxConnector|nvtxConnector]]**
++ **[[rocmConnector|rocmConnector]]**
+
+
+### Automatically Fixing a Kokkos Program
+
++ **[[Apex|Apex]]
+
+## Automatically Understanding a Kokkos Program
+
++ **[[Caliper|Caliper]]
