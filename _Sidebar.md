@@ -23,11 +23,8 @@
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[rocmConnector|rocmConnector]]**
 
-
 ### Automated Tuning
-
 + **[[Apex|Apex]]
 
 ### Automated Analysis
-
 + **[[Caliper|Caliper]]
