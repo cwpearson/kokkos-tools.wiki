@@ -24,10 +24,10 @@
 + **[[rocmConnector|rocmConnector]]**
 
 
-### Automatically Fixing a Kokkos Program
+### Automated Tuning
 
 + **[[Apex|Apex]]
 
-## Automatically Understanding a Kokkos Program
+### Automated Analysis
 
 + **[[Caliper|Caliper]]
