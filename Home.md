@@ -79,8 +79,9 @@ void foo() {
     accumulate statistics, and utilize various portable function calls for common needs w.r.t. timers,
     resource usage, etc.
 
+* [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
 
-[rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+* [rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
 
 ### Automated Tuning
 
