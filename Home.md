@@ -78,5 +78,18 @@ void foo() {
     Defining a timemory component will enable your plug-in to output to stdout, text, and JSON, 
     accumulate statistics, and utilize various portable function calls for common needs w.r.t. timers,
     resource usage, etc.
+
+
+[rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+
+### Automated Tuning
+
+Apex is a tool for automated tuning of a large variety of programming models and languages. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex) for more information. 
+
+### Automated Analysis
+Caliper is a tool for automated tuning of a large variety of programming models and languages. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) for more information. 
+
+[Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper)
+
     
 SAND2017-3786 W
