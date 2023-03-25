@@ -93,9 +93,7 @@ void foo() {
 
 ### Profile Data Sampling 
 
-* LDMS Sampler : This is a tool for sampling of data from the Lightweight Data Monitoring System developed at Sandia National Laboratories. It is a connector that invokes functions of LDMS to extract profiling data samples from a Kokkos application program. 
-    - allows for plugins from other data collection mechanisms. 
-    -  A benefit: Data is already on node, and queryable, with little to no overhead. Access permissions is easier, can run as user. 
-
+* LDMS Sampler: This is a tool for sampling of data from the Lightweight Data Monitoring System developed at Sandia National Laboratories. It is a connector that invokes functions of LDMS to extract profiling data samples from a Kokkos application program. 
+    
  
 SAND2017-3786 W
