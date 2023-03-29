@@ -120,7 +120,7 @@ The Kokkos Tools developers welcome contributions from developers and users of K
 
 The Kokkos Tools developers have (1) general guidelines and overview of development in Kokkos Tools and (2) specific guidelines and tips for contributing via each of the four ways listed. The general guidelines are here and the specific guidelines are referenced in the paragraphs below. 
 
-For items 1 and 2, one contributes by first identifying the problem by creating a Github Issue in Kokkos tools repo at gitHub.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a PR against the develop branch of the Kokkos Tools repo. 
+For items 1 and 2, one contributes by first identifying the problem by [[creating a Github Issue][Kokkos Tools Issues]] in the Kokkos Tools repo at github.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a [[PR against the develop branch][Kokkos Tools PR]] of the Kokkos Tools repo. 
 
 For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you can, provide suggestions to the slack channel. For 3, you can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md. For 4, if appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
 
