@@ -118,7 +118,7 @@ The Kokkos Tools developers welcome contributions from developers and users of K
 3. Improving documentation for Kokkos Tools
 4. Providing experiences of your Kokkos program use cases when using Kokkos Tools, telling about a success stories and/or failures with respect to Kokkos Tools.
 
-The Kokkos Tools developers have (1) general guidelines and overview of development in Kokkos Tools and (2) specific guidelines and tips for contributing via each of the four ways listed. The general guidelines are [[here|General Guidelines]] and the specific guidelines are referenced in the paragraphs below. 
+The Kokkos Tools developers have (1) general guidelines and overview of development in Kokkos Tools and (2) specific guidelines and tips for contributing via each of the four ways listed. The wiki page for the general guidelines is [[here|General Development]] and the wiki pages for specific guidelines are referenced in the paragraphs below. 
 
 For items 1 and 2, one contributes by first identifying the problem by [[creating a Github Issue| Kokkos Tools Issues]] in the Kokkos Tools repo at github.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a [[PR against the develop branch | Kokkos Tools PR]] of the Kokkos Tools repo. 
 
