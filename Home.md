@@ -113,18 +113,16 @@ void foo() {
 
 The Kokkos Tools developers welcome contributions from developers and users of Kokkos alike. We welcome contributions, particularly in the form of:
 
-1. developing and improving on existing tools in the set of Kokkos Tools (each tool is a connector) 
-2. create and contribute a new tool (connector) to add to the set of tools 
-3. Improving documentation 
-4. Providing success stories (and failures) with your experiences with Kokkos Tools 
+1. Developing and improving on existing tools in the set of Kokkos Tools (each tool is a connector) 
+2. Creating and contributing a new tool (connector) to add to the set of tools 
+3. Improving documentation for Kokkos Tools
+4. Providing experiences of your Kokkos program use cases when using Kokkos Tools, telling about a success stories and/or failures with respect to Kokkos Tools.
 
-The Kokkos Tools developers have a (1) general guideline and overview of development in Kokkos Tools and (2) certain guidelines and tips for contributing via each of the ways listed.  
+The Kokkos Tools developers have (1) general guidelines and overview of development in Kokkos Tools and (2) specific guidelines and tips for contributing via each of the four ways listed. The general guidelines are here and the specific guidelines are referenced in the paragraphs below. 
 
-For items 1 and 2, one contributes by first identifying the problem by creating a Github Issue in Kokkos tools repo at GitHub.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a PR against the develop branch of the Kokkos Tools repo. 
+For items 1 and 2, one contributes by first identifying the problem by creating a Github Issue in Kokkos tools repo at gitHub.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a PR against the develop branch of the Kokkos Tools repo. 
 
-For 3, please email vlkale@sandia.gov and crtrott@sandia.gov or provide suggestions to the slack channel on changes to this wiki. You can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md.
-
-For 4, please email vlkale@sandia.gov and crtrott@sandia.gov with success stories, or if you can, provide them on the Kokkos Team slack channel. If appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
+For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you can, provide suggestions to the slack channel. For 3, you can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md. For 4, if appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
 
 
 SAND2017-3786 W
