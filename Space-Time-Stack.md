@@ -1,6 +1,8 @@
 # Summary
 
-This tool attempts to be a nice all-in-one implementation, combining some of the features of other tools. As the beginning of the name implies, it prints information about both runtime and memory usage of a Kokkos program. As the end of the name of this tool implies (i.e, 'stack'), this tool presents this information on efficiency of space and time in a way that allows arbitrary nesting of regions as defined by `Kokkos::Profiling::pushRegion` and `Kokkos::Profiling::popRegion`.
+This Kokkos Tool connector of the Kokkos Tool Set is for providing a fine-grained quantitative answer to two top-level questions on efficiency of a Kokkos parallel program: (1) _how efficient_ is my parallel program need to finish its work on a parallel computer, and (2) _what parts_ is it most efficient? 
+
+This tool attempts to be a nice all-in-one implementation, combining some of the features of other tools. As the beginning of the name implies, it prints information about both runtime and memory usage of a Kokkos program. As the end of the name of this tool implies (i.e, 'stack'), this tool presents this information on efficiency of space and time in a way that allows arbitrary nesting of regions as defined by `Kokkos::Profiling::pushRegion` and `Kokkos::Profiling::popRegion`. 
 
 # Why Should I Care?
 
@@ -11,14 +13,16 @@ A serial algorithm's efficiency run on a Turing machine is assessed by its time 
 One can use the vendor-specific profiler tools, e.g., `rocprof` or `nvprof`, to obtain this information, depending on the backend used, e.g., HIP, CUDA, respectively. However, there are problems with doing this for analyzing a Kokkos parallel program. The first problem is name mangling of the Kokkos function in these profiles, making it hard for a user to understand what Kokkos function in their Kokkos program is actually being profiled. The second problem is that one cannot always properly do an apples-to-apples comparison of time spent in a particular function across backends run on different platforms, as different profiling tools will support different granularity of detail in the profiling and show different information.
 
 # Functionality of the Space Time Stack
-This Kokkos Tool connector of the Kokkos Tool Set is for providing a fine-grained quantitative answer to the question of how long and how much stuff did my parallel program need to finish its work on a parallel computer, and where did it take the longest and use the most stuff? Two of the fundamental questions measures of efficiency for any (parallel) computer program: 
+
+The fundamental questions on efficiency for any (parallel) computer program are: 
 
 (1) How much time (in the form of wall clock time, measured in seconds) did my program take in each part of the program? 
 (2) How much space (in the form of memory, measured in Gigabytes) did my program take in each part of the program? 
 
+The connector tool provides this information per _region_ of a Kokkos program, where each of the regions can have sub-regions within them, and each of those sub-regions can have sub-sub-regions within them, and so on, i.e., _nested regions_.
+
 One can control the detail of information needed when profiling through an environment variable representing the percent of time taken in the application as a double. By default, this environment variable is set to a tenth of a percent.
 
-The connector tool provides this information per _region_ of a Kokkos program, where each of the regions can have sub-regions within them, and each of those sub-regions can have sub-sub-regions within them, and so on, i.e., _nested regions_.
 
 ## Compilation
 
