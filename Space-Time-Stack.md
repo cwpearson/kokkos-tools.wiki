@@ -12,8 +12,7 @@ A serial algorithm's efficiency run on a Turing machine is assessed by its time 
 
 One can use the vendor-specific profiler tools, e.g., `rocprof` or `nvprof`, to obtain this information, depending on the backend used, e.g., HIP, CUDA, respectively. However, there are problems with doing this for analyzing a Kokkos parallel program. The first problem is name mangling of the Kokkos function in these profiles, making it hard for a user to understand what Kokkos function in their Kokkos program is actually being profiled. The second problem is that one cannot always properly do an apples-to-apples comparison of time spent in a particular function across backends run on different platforms, as different profiling tools will support different granularity of detail in the profiling and show different information.
 
-# Functionality of the Space Time Stack
-
+# Key Features 
 The fundamental questions on efficiency for any (parallel) computer program are: 
 
 (1) How much time (in the form of wall clock time, measured in seconds) did my program take in each part of the program? 
