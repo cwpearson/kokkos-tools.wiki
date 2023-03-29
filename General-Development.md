@@ -10,7 +10,7 @@ The Kokkos Tools set uses cmake or Makefiles to configure and build Kokkos Tools
 
 The Kokkos Tools development uses clang-format-8 for code formatting as part of its CI. In your connector, you should have a file .clang-format. You should also run clang-format-8 on your local machine before submitting a PR in order for the CI checks to pass. 
 
-# Collaboration via Git 
+## Collaboration via Git 
 
 Kokkos Tools developers (as well as Kokkos developers) use standard git and GitHub features. We encourage one to review knowledge of git and GitHub if one hasn't done so. In particular, we suggest reviewing the following: 
 * branching 
