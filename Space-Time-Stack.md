@@ -23,6 +23,8 @@ The connector tool provides this information per _region_ of a Kokkos program, w
 One can control the detail of information needed when profiling through an environment variable representing the percent of time taken in the application as a double. By default, this environment variable is set to a tenth of a percent.
 
 
+# Usage
+
 ## Compilation
 
 There are two ways to build this tool for use in your Kokkos program. The first way is through `make` command via the provided Makefile. The second is via `cmake` via the provided CMakeLists.txt file. The cmake build system is newer and is actively being developed. 
