@@ -109,7 +109,6 @@ void foo() {
 
 * [Sampler for LDMS](https://github.com/kokkos/kokkos-tools/wiki/LDMSSampler): This is a tool for sampling of data from the Lightweight Data Monitoring System developed at Sandia National Laboratories. It is a Kokkos Tools connector that invokes functions of LDMS to extract profiling data samples from a Kokkos application program. 
     
- 
 # Contributing 
 
 The Kokkos Tools developers welcome contributions from developers and users of Kokkos alike. We welcome contributions, particularly in the form of:
@@ -119,52 +118,13 @@ The Kokkos Tools developers welcome contributions from developers and users of K
 3. Improving documentation 
 4. Providing success stories (and failures) with your experiences with Kokkos Tools 
 
-The Kokkos Tools developers have come up with certain guidelines and tips for contributing, which are especially pertinent to items 1 and 2.  
+The Kokkos Tools developers have a (1) general guideline and overview of development in Kokkos Tools and (2) certain guidelines and tips for contributing via each of the ways listed.  
 
-## Overview 
+For items 1 and 2, one contributes by first identifying the problem by creating a Github Issue in Kokkos tools repo at GitHub.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a PR against the develop branch of the Kokkos Tools repo. 
 
-### Providing Feedback 
+For 3, please email vlkale@sandia.gov and crtrott@sandia.gov or provide suggestions to the slack channel on changes to this wiki. You can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md.
 
-A simple way to contribute is to tell the problems with the software. You can do this into ways (trying them in order): 
-
-1. Send a message on the slack channel 'general' in the workspace kokkosteam.slack.com to discuss the problem you are having or have noticed and seeing what can be done to fix this. 
-2. Put up a GitHub issue at Kokkos Tools repo in the Issues tab: GitHub.com/https://github.com/kokkos/kokkos-tools/issues/ if the problem can't be fixed through troubleshooting and it is a bug or enhancement needed. 
-
-Please make sure that each Github defines a single self-contained problem. For example, if you find that a Kokkos Tool is missing key profile information like memory high water mark and that the memory usage and high water mark needs to be printed in GB rather than MB: create one GitHub Issue for including the memory high water mark in the tool and another GitHub Issue  to be print in GB rather than MB. 
-
-For 
-
-### Submitting a PR 
-
-Each Github Issue should eventually have a PR associated with it. When submitting a PR, explain the problem you are solving and your approach to it, with the text 'Fixes PR #42' if the Kokkos Tools PR is #42. 
-
-We use standard git and GitHub features, and encourage one to review knowledge of git and GitHub if one hasn't done so. In particular, we suggest reviewing the following: 
-* branching 
-* committing
-* merging 
-* cherry-picking
-* contributing to an existing PR
-* rewriting history through `git rebase` or `git reset`
-* reading status through: `git status`, `git log`, and `git diff` 
-
-*Important*: A PR to the Kokkos tools repo is always against the `develop` branch.
-
-Each PR needs at least one reviewer (and in some cases two) from the Kokkos Tools developers team for it to be merged. (This process of reviewing and finally approving can take on the order of weeks, but the developers will  your PR assigned to reviewers within a 2-3 days and start reviewing it by then). 
-
-### Continuous Integration / Development 
-
-The Kokkos Tools repository uses CI/CD processes to ensure software stability, robustness and integration within the Kokkos ecosystem. 
-
-### Code Formatting 
-
-The Kokkos Tools development uses clang-format-8 for code formatting as part of its CI. In your connector, you should have a file .clang-format. You should also run clang-format-8 on your local machine before submitting a PR in order for the CI checks to pass. 
-
-## Build Systems 
-
-The Kokkos Tools set uses cmake or Makefiles to configure and build Kokkos Tools. The Kokkos Tools is looking into spack packaging but it is not supported at this time. Please include a Makefile in your Kokkos Tools connector that you develop. 
-
-
-
+For 4, please email vlkale@sandia.gov and crtrott@sandia.gov with success stories, or if you can, provide them on the Kokkos Team slack channel. If appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
 
 
 SAND2017-3786 W
