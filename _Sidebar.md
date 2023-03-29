@@ -32,3 +32,8 @@
 
 ### Sampled Profiling Data
 + **[[LDMSSampler|LDMSSampler]]**
+
+
+## Contributing
++ **[[Submitting Issues|ktoolsissues]]**
++ **[[Pull Requests|ktoolsissues]]**
