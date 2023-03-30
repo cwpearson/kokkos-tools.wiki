@@ -35,5 +35,5 @@
 
 
 ## Contributing
-+ **[[Submitting Issues|ktoolsissues]]**
-+ **[[Pull Requests|ktoolsissues]]**
++ **[[Submitting Issues|Submitting Issues]]**
++ **[[Pull Requests|Kokkos Tools PRs]]**
