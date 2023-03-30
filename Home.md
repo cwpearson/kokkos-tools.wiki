@@ -73,6 +73,16 @@ void foo() {
     Prints Kernel and Region events during runtime.
 
 ### 3rd Party Profiling Tool Hooks
+
+
+#### Vendor-provided 
+
+* [nvprofConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+    Provides Kernel Names to nvprof, so that analysis can be performed on a per kernel base. This will soon be called the nvtxconnector. 
+
+* [rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+    Provides Kernel Names to Rocm, so that analysis can be performed on a per kernel base.
+
 + **[[VTuneConnector|VTuneConnector]]:**
     
     Provides Kernel Names to VTune, so that analysis can be performed on a per kernel base.
@@ -81,6 +91,7 @@ void foo() {
     
     Like VTuneConnector but turns profiling off outside of kernels. Should be used in conjunction with the KernelFilter tool. 
 
+#### Open-source
 + **[[Timemory|Timemory]]:**
 
     Modular connector for accumulating timing, memory usage, hardware counters, and other various metrics.
@@ -92,10 +103,6 @@ void foo() {
     Defining a timemory component will enable your plug-in to output to stdout, text, and JSON, 
     accumulate statistics, and utilize various portable function calls for common needs w.r.t. timers,
     resource usage, etc.
-
-* [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
-
-* [rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
 
 ### Automated Tuning
 
