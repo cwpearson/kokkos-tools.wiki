@@ -19,9 +19,10 @@
 ### 3rd Party Profiling Tool Hooks
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
-+ **[[Timemory|Timemory]]**
 + **[[nvtxConnector|nvtxConnector]]**
++ **[[nvProfFocusedConnector|nvProfFocusedConnector]]**
 + **[[rocmConnector|rocmConnector]]**
++ **[[Timemory|Timemory]]**
 
 ### Automated Tuning
 + **[[Apex|Apex]]**
