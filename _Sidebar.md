@@ -5,7 +5,7 @@
 
 ### Utilities
 + **[[KernelFilter|KernelFilter]]**
-+ **[[KokkosSampler|KokkosSampler]]**
++ **[[KernelSampler|KernelSampler]]**
 
 ### Memory Analysis
 + **[[MemoryHighWater|MemoryHighWater]]**
