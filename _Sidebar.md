@@ -31,7 +31,7 @@
 
 
 ### Sampled Profiling Data
-+ **[[LDMSSampler|LDMSSampler]]**
++ **[[LDMS-connector|LDMS-connector]]**
 
 
 ## Contributing
