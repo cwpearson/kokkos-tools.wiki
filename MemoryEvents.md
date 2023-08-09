@@ -1,16 +1,23 @@
-## Tool Description
+## Description of Tool
 
 MemoryEvents tracks a timeline of allocation and deallocation events in Kokkos Memory Spaces. It records time, pointer, size, memory-space-name, and allocation-name. This is in particular useful for debugging purposes to understand where all the memory is going.
 
-Additionally the tool provides a timeline of memory usage for each individual Kokkos Memory Space.
+Additionally, the tool provides a timeline of memory usage for each individual Kokkos Memory Space.
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/tools/memory-events>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/memory-events>
 
-## Compilation
+## Compiling
 
-Simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
 
-## Usage
+### Via `make`
+Simply type make inside the source directory. When compiling for specific platforms, modify the simple Makefile to use the correct compiler and compiler flags.
+
+### Via `CMake`
+
+One can also use the cmake build system. Create a build directory and go to that directory. Type ccmake .. to ensure that kp_memory_memory_events is in the list of profilers. Then, type `cmake ..; make -j; sudo make install` to build the profiler.
+
+
+## Using
 
 This is a standard tool which does not yet support tool chaining. In Bash do:
 
@@ -29,7 +36,7 @@ The MemoryEvents tool will generate one file for the event list and one for file
 
 Consider the following code:
 ```C++
-#include<Kokkos_Core.hpp>
+#include <Kokkos_Core.hpp>
 
   typedef Kokkos::View<int*,Kokkos::CudaSpace> a_type;
   typedef Kokkos::View<int*,Kokkos::CudaUVMSpace> b_type;
@@ -42,7 +49,6 @@ int main() {
     for(int i =0; i<2; i++) { 
       a_type a("A",N);
       {
-
         b_type b("B",N);
         c_type c("C",N);
         for(int j =0; j<N; j++) {
