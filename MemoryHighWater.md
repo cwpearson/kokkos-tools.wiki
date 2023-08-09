@@ -1,7 +1,7 @@
 ## Tool Description
 
 For a given Kokkos application program, the Memory High Water Mark tool prints, at the end of the run, the high water mark resident set size (RSS) of memory used, i.e., it prints the maximum of the system RAM which was consumed at any point during the run of the Kokkos program. 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/tools/memory-hwm>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/memory-hwm>
 
 ## Compiling
 
