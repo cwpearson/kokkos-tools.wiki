@@ -6,18 +6,23 @@ The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/
 
 ## Compilation
 
-Simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
+### Via `make`
+Simply type `make` inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
+
+
+### Via `CMake`
+One can also use the cmake build system. Create a build directory and go to that directory. Type ccmake .. to ensure that kp_memory_memory_usage is in the list of profilers. Then, type cmake ..; make -j; sudo make install to build the profiler.
 
 ## Usage
 
-This is a standard tool which does not yet support tool chaining. In Bash do:
+This is a standard tool which does not yet support tool chaining. In Bash, do:
 
 ```
 export KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/kp_memory_usage.so
 ./application COMMANDS
 ```
 
-This tool stores 24 bytes per allocation and deallocation for the timeline.  
+This tool stores 24 bytes per allocation and deallocation for the timeline.
 
 ## Output
 
@@ -51,7 +56,6 @@ int main() {
     }
   }
   Kokkos::finalize();
-
 }
 ```
 
