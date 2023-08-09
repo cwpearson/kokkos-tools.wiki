@@ -1,14 +1,17 @@
 ## Tool Description
 
-The Memory High Water Mark tool prints at the end of the run the high water mark resident set size (RSS) of memory used (this is the maximum of the system RAM which was consumed at any point during the run).
-
+For a given Kokkos application program, the Memory High Water Mark tool prints, at the end of the run, the high water mark resident set size (RSS) of memory used, i.e., it prints the maximum of the system RAM which was consumed at any point during the run of the Kokkos program. 
 The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/tools/memory-hwm>
 
-## Compilation
+## Compiling
 
-Simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
+### Makefile 
+Simply type `make` inside the source directory for the memory high water mark. When compiling for specific platforms, modify the simple Makefile to use the correct compiler and compiler flags. 
 
-## Usage
+### CMake 
+One can also use the cmake build system. Create a build directory and go to that directory. Type `ccmake ..` to ensure that `kp_memory_hwm` is in the list of profilers. Then, type `cmake ..; make -j; sudo make install` to build the profiler. 
+
+## Using
 
 This is a standard tool which does not yet support tool chaining. In Bash do:
 
@@ -17,7 +20,8 @@ export KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/kp_hwm.so
 ./application COMMANDS
 ```
 
-This tool does not use any additional resources, and is only called during initialization and finalization.  
+This tool does not use any additional resources, and it is only called during initialization and finalization.  
+
 
 ## Output
 
