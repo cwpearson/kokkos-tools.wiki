@@ -6,3 +6,11 @@ The sampler intercepts functions of any Kokkos Tools connector, i.e., the tool c
 
 https://github.com/kokkos/kokkos-tools/tree/develop/common/kokkos-sampler
 
+
+# Compiling 
+
+Via `make`
+Simply type make inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags.
+
+Via `CMake`
+One can also use the cmake build system. Create a build directory and go to that directory. Type `ccmake ..` to ensure that `kp_kokkos_sampler` is in the list of profilers. Then, type `cmake ..; make -j; sudo make install` to build the profiler.
