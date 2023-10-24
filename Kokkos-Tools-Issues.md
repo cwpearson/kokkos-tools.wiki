@@ -13,7 +13,7 @@ Each Github Issue of Kokkos Tools should (eventually) have a PR associated with 
 
 *Important*: A PR to the Kokkos tools repo is always against the `develop` branch. The `master` branch will soon be removed. Kokkos Tools will provide stable versions through releases. 
 
-Each PR needs at least one reviewer (and in some cases two) from the Kokkos Tools developers team for it to be merged. (This process of reviewing and finally approving can take on the order of weeks, but the developers will  your PR assigned to reviewers within a 2-3 days and start reviewing it by then). 
+Each PR needs at least one reviewer (and in some cases two) from the Kokkos Tools developers team for it to be merged. (This process of reviewing and finally approving can take on the order of weeks, but the developers will assign your PR to reviewers within 2-3 days and start reviewing it by then). 
 
 You should also run clang-format-8 on your local machine before submitting a PR in order for the CI checks to pass. 
 
