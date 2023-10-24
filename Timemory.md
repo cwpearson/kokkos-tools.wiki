@@ -128,6 +128,6 @@ a connector for `component_tuple<peak_rss, page_rss, virtual_memory>`, etc.
 
 Unless `KOKKOS_ROOFLINE` is set to `ON`, output will be located in `timemory-output/<DATE-TIME>`.
 The `<DATE-TIME>` uses [strftime](https://en.cppreference.com/w/cpp/chrono/c/strftime)
-formatting specifications and be be altered via the `TIMEMORY_TIME_FORMAT` env variable.
+formatting specifications and can be altered via the `TIMEMORY_TIME_FORMAT` env variable.
 The default is `"%F_%I.%M_%p"`.
 
