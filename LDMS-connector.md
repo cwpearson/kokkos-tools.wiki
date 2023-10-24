@@ -1,6 +1,6 @@
 
 # Summary 
-  The Lightweight Data Monitoring System (LDMS) is a health monitoring system to monitor performance of a set of indepent applications running on a particular supercomputer or supercomputing platform. LDMS is developed at Sandia National Laboratories and is used across U.S. DoE laboratories. LDMS Kokkos Tools connector collects data of Kokkos kernels and converts them into a format understandable by LDMS. 
+  The Lightweight Data Monitoring System (LDMS) is a health monitoring system to monitor performance of a set of independent applications running on a particular supercomputer or supercomputing platform. LDMS is developed at Sandia National Laboratories and is used across U.S. DoE laboratories. LDMS Kokkos Tools connector collects data of Kokkos kernels and converts them into a format understandable by LDMS. 
 
 Due to very large amounts of data gathered, often 10s of TB per day, the LDMS Kokkos Tools connector should be used with the sampler utility of Kokkos tools to extract profiling data samples from a Kokkos application program. 
 
