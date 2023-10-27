@@ -29,8 +29,3 @@ All collected data by LDMS are stored in the built storage system (DSOS) provide
 # Visualization of Sampled Data
 
 Data can be visualized using Grafana. Information about setting up and using Grafana can be found here: https://ovis-hpcreadthedocs.readthedocs.io/en/latest/grafanapanel.html. 
-
-
-and is used across leadership computing facilities of the U.S. Department of Energy laboratories. The LDMS Kokkos Tools connector collects data of Kokkos kernels and converts them into a format understandable by LDMS. 
-
- used to gather data on HPC System, where an HPC System is defined as a set of applications currently run on a particular supercomputer. 
