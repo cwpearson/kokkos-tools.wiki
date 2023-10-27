@@ -8,9 +8,17 @@ Note: `Kokkos_ENABLE_LIBDL` must be on to load profiling hooks dynamically. It s
 
 ## General Usage
 
-To use one of the tools, you have to compile it, which will generate a dynamic library. Before executing the Kokkos application, you then have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library e.g. in Bash:
+To use one of the tools, you have to compile it, which will generate a dynamic library. Then, just before executing the Kokkos application, you have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library. Let us say that you are in the directory of your application and want a reproducible run of random sample of half memory events. You first need to build the sampler utility in Kokkos Tools and memory events Kokkos Tool that you have compiled.
+
+To build the libraries with, you must go to the src directory of Kokkos Tools, and then go into the subdirectory of that particular utility and the tool, and type `make`.
+
 ```
-export KOKKOS_TOOLS_LIBS=${HOME}/kokkos-tools/src/tools/memory-events/kp_memory_event.so
+cd ${YOUR_KTO_SRC_DIR}; mkdir mybuild; cmake .. -DKokkos_DIR=${YOUR_KOKKOS_INSTALL} -DCMAKE_INSTALL_PREFIX=${YOUR_KTO_INSTALL}'
+```
+
+Then, go back to your application code directory, and set Kokkos_TOOLS_LIBS to a library with the sampling utility and the memory event dynamic library.
+```
+cd -; export KOKKOS_TOOLS_LIBS='${YOUR_KTO_INSTALL}/libkp_kokkos_sampler.so;${YOUR_KTO_INSTALL}/libkp_memory_events.so'
 ```
 
 and then run your application normally, e.g., in Bash: 
@@ -22,11 +30,22 @@ myKokkosApp.exe;
 Alternative to the environment variable, one can pass a parameterized flag to a Kokkos program executable `--kokkos-tools-library`, e.g., in Bash:
  
 ```
-myApp.exe --kokkos-tools-library=${HOME}/kokkos-tools/src/tools/memory-events/kp_memory_event.so 
+myApp.exe --kokkos-tools-library='${YOUR_KTO_SRC_DIR}/kokkos-tools/src/tools/memory-events/kp_memory_event.so' 
 ```
 
 Many of the tools of Kokkos Tools will produce an output file which uses the hostname as well as the process id as part of the filename. 
 
+
+### Using Makefiles
+
+Though using cmake is recommended to build the dynamic libraries for tool utilities and tools, you can also use the Makefiles if you wish. Instead of using any cmake commands mentioned in the above, you would do the following: 
+
+```
+cd ${YOUR_KTO_SRC_DIR}; cd profiling/memory-events; make; cd ../../common/kokkos-sampler/; make;
+
+```
+
+Then, you specify the resulting dynamic library files in the source directory in `KOKKOS_TOOLS_LIBS`, in a similar fashion shown above.
 
 ## Explicit Instrumentation
 
@@ -110,22 +129,20 @@ void foo() {
 
 * [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex)
 
-
-This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
+  This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
 
 ### Automated Analysis
 
 * [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) 
 
-This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
+  This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
 
 
 ### Performance Monitoring
 
 * [Sampler for LDMS](https://github.com/kokkos/kokkos-tools/wiki/LDMSSampler)
 
-
-LDMS, which stands for Lightweight Data Monitoring System, is software for performance monitoring HPC Systems. The LDMS Kokkos Tools connector invokes functions of LDMS to extract profiling data samples from a Kokkos application program.
+   LDMS, which stands for Lightweight Data Monitoring System, is software for performance monitoring HPC Systems. The LDMS Kokkos Tools connector invokes functions of LDMS to extract profiling data samples from a Kokkos application program.
     
 # Contributing 
 
