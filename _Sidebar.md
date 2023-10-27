@@ -18,10 +18,10 @@
 + **[[KernelLogger|KernelLogger]]**
 
 ### 3rd Party Profiling Tool Hooks
-+ **[[VTuneConnector|VTuneConnector]]**
-+ **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[rocmConnector|rocmConnector]]**
++ **[[VTuneConnector|VTuneConnector]]**
++ **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[Timemory|Timemory]]**
 
 ### Automated Tuning
