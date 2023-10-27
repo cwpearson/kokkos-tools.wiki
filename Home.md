@@ -46,27 +46,27 @@ void foo() {
 
 ### Utilities
 
-+ **[[KernelFilter|KernelFilter]]:**
++ **[[KernelFilter|KernelFilter]]**
 
     A tool which is used in conjunction with analysis tools, to restrict them to a subset of the application.
 
 ### Memory Analysis
-+ **[[MemoryHighWater|MemoryHighWater]]:**
++ **[[MemoryHighWater|MemoryHighWater]]**
 
     Outputs high water mark of memory usage of the application.
 
-+ **[[MemoryUsage|MemoryUsage]]:**
++ **[[MemoryUsage|MemoryUsage]]**
 
     Generates a per Memory Space timeline of memory utilization. 
 
-+ **[[MemoryEvents|MemoryEvents]]:** 
++ **[[MemoryEvents|MemoryEvents]]** 
 
     Tool to track memory events such as allocation and deallocation. It also provides the information of the MemoryUsage tool.
 
 ### Kernel Inspection
-+ **[[SimpleKernelTimer|SimpleKernelTimer]]:**
++ **[[SimpleKernelTimer|SimpleKernelTimer]]**
 
-    Captures Basic Timing information for Kernels.
+    Captures basic timing information for Kernels.
 
 + **[[KernelLogger|KernelLogger]]:**
 
@@ -77,7 +77,7 @@ void foo() {
 
 #### Vendor-provided 
 
-* [nvprofConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+* [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
 
     Provides Kokkos Kernel Names to nvtx, so that analysis can be performed on a per kernel basis. This was previously called the nvprof-connector.
 
@@ -110,9 +110,11 @@ void foo() {
 
 * [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex)
 
+
 This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
 
 ### Automated Analysis
+
 * [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) 
 
 This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
@@ -121,6 +123,7 @@ This is a tool for automated tuning of a large variety of programming models and
 ### Performance Monitoring
 
 * [Sampler for LDMS](https://github.com/kokkos/kokkos-tools/wiki/LDMSSampler)
+
 
 LDMS, which stands for Lightweight Data Monitoring System, is software for performance monitoring HPC Systems. The LDMS Kokkos Tools connector invokes functions of LDMS to extract profiling data samples from a Kokkos application program.
     
@@ -137,6 +140,6 @@ The Kokkos Tools developers have (1) general guidelines and overview of developm
 
 For items 1 and 2, one contributes by first identifying the problem by [[creating a Github Issue| Kokkos Tools Issues]] in the Kokkos Tools repo at github.com/kokkos/kokkos-tools/issues/ and then provides a suggested solution to the Github Issue via a [[PR against the develop branch | Submitting a Pull Request]] of the Kokkos Tools repo. 
 
-For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you can, provide suggestions to the slack channel. For 3, you can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md. For 4, if appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
+For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you can, provide suggestions to the Kokkos Team slack channel. For 3, you can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md. For 4, if appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
 
 
