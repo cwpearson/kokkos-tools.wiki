@@ -78,18 +78,20 @@ void foo() {
 #### Vendor-provided 
 
 * [nvprofConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
-    Provides Kernel Names to nvprof, so that analysis can be performed on a per kernel base. This will soon be called the nvtxconnector. 
 
-* [rocmConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
-    Provides Kernel Names to Rocm, so that analysis can be performed on a per kernel base.
+    Provides Kokkos Kernel Names to nvtx, so that analysis can be performed on a per kernel basis. This was previously called the nvprof-connector.
+
+* [roctxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+
+   Provides Kokkos Kernel Names to Roctx so that analysis can be performed on a per-kernel basis.
 
 + **[[VTuneConnector|VTuneConnector]]:**
     
-    Provides Kernel Names to VTune, so that analysis can be performed on a per kernel base.
+    Provides Kokkos Kernel Names to VTune so that analysis can be performed on a per-kernel basis.
 
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]:**
     
-    Like VTuneConnector but turns profiling off outside of kernels. Should be used in conjunction with the KernelFilter tool. 
+    Like VTuneConnector but turns profiling off outside of kernels. It should be used in conjunction with the KernelFilter tool. 
 
 #### Open-source
 + **[[Timemory|Timemory]]:**
@@ -98,7 +100,7 @@ void foo() {
     Supports controlling VTune, CUDA profilers, and TAU + kernel name forwarding to VTune, NVTX, TAU,
     Caliper, and LIKWID.
 
-    #####  If you need to write your own plug-in, this provides a straight-forward API to writing the plug-in.
+    ##### If you need to write your own plug-in, this provides a straight-forward API to writing the plug-in.
 
     Defining a timemory component will enable your plug-in to output to stdout, text, and JSON, 
     accumulate statistics, and utilize various portable function calls for common needs w.r.t. timers,
@@ -106,15 +108,21 @@ void foo() {
 
 ### Automated Tuning
 
-* [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex): This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
+* [Apex](https://github.com/kokkos/kokkos-tools/wiki/Apex)
+
+This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
 
 ### Automated Analysis
-* [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper): This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
+* [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) 
+
+This is a tool for automated tuning of a large variety of programming models and languages. It is available as a git submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters. See [Caliper](https://software.llnl.gov/Caliper/) for more information. 
 
 
-### Profile Data Sampling 
+### Performance Monitoring
 
-* [Sampler for LDMS](https://github.com/kokkos/kokkos-tools/wiki/LDMSSampler): This is a tool for sampling of data from the Lightweight Data Monitoring System developed at Sandia National Laboratories. It is a Kokkos Tools connector that invokes functions of LDMS to extract profiling data samples from a Kokkos application program. 
+* [Sampler for LDMS](https://github.com/kokkos/kokkos-tools/wiki/LDMSSampler)
+
+LDMS, which stands for Lightweight Data Monitoring System, is software for performance monitoring HPC Systems. The LDMS Kokkos Tools connector invokes functions of LDMS to extract profiling data samples from a Kokkos application program.
     
 # Contributing 
 
