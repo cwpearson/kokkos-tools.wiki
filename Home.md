@@ -8,17 +8,24 @@ Note: `Kokkos_ENABLE_LIBDL` must be on to load profiling hooks dynamically. It s
 
 ## General Usage
 
-To use one of the tools, you have to compile it, which will generate a dynamic library. Then, just before executing the Kokkos application, you have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library. Let us say that you are in the directory of your application and want a reproducible run of random sample of half memory events. You first need to build the sampler utility in Kokkos Tools and memory events Kokkos Tool that you have compiled.
+To use one of the tools, you have to compile it, which will generate a dynamic library. Then, just before executing the Kokkos application, you have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library. Let us say that you are in the directory of your application and want a reproducible run of random sample of half the memory events for each Kokkos kernel library function. You first need to build the sampler utility in Kokkos Tools and memory events Kokkos Tools.
 
-To build the libraries with, you must go to the src directory of Kokkos Tools, and then go into the subdirectory of that particular utility and the tool, and type `make`.
+To build the libraries with `cmake` , you must go to the source directory of Kokkos Tools, say, `YOUR_KTO_SRC_DIR` and then go into the subdirectory of that particular utility and the tool, and type `cmake ..` with the appropriate place that you want the libraries to be installed, say, `YOUR_KTO_INSTALL`, to configure the build and install of the libraries. 
 
 ```
-cd ${YOUR_KTO_SRC_DIR}; mkdir mybuild; cmake .. -DKokkos_DIR=${YOUR_KOKKOS_INSTALL} -DCMAKE_INSTALL_PREFIX=${YOUR_KTO_INSTALL}'
+cd ${YOUR_KTO_SRC_DIR}; mkdir mybuild; cmake ..` -DCMAKE_INSTALL_PREFIX=${YOUR_KTO_INSTALL}'
 ```
+
+If the above is successful, you then type `make; make install` to actually build and install Kokkos Tools on your machine. 
 
 Then, go back to your application code directory, and set Kokkos_TOOLS_LIBS to a library with the sampling utility and the memory event dynamic library.
 ```
 cd -; export KOKKOS_TOOLS_LIBS='${YOUR_KTO_INSTALL}/libkp_kokkos_sampler.so;${YOUR_KTO_INSTALL}/libkp_memory_events.so'
+```
+
+set any options for the tool and utility such as the sampling skip rate of 2 (every other Kokkos kernel invocation) and global fencing to capture state of memory events: 
+```
+export KOKKOS_TOOLS_SAMPLER_SKIP=2;  export KOKKOS_TOOLS_GLOBALFENCES=1; 
 ```
 
 and then run your application normally, e.g., in Bash: 
@@ -27,6 +34,13 @@ and then run your application normally, e.g., in Bash:
 myKokkosApp.exe;
 ```
 
+
+### Using a particular Kokkos
+
+To use a particular Kokkos library that is at `YOUR_KOKKOS_INSTALL` for building your Kokkos Tools library, add the flag 
+`-DKokkos_DIR=${YOUR_KOKKOS_INSTALL}` to the `cmake ..` command shown above. This is particularly important when one wants to using third-party Kokkos Tool connector libraries like `nvtx-connector`.
+
+### Specifying Kokkos Tools as a Flag
 Alternative to the environment variable, one can pass a parameterized flag to a Kokkos program executable `--kokkos-tools-library`, e.g., in Bash:
  
 ```
