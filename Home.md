@@ -36,7 +36,7 @@ myKokkosApp.exe;
 ```
 
 
-### Using a particular Kokkos
+### Using a Kokkos Tool
 
 To use a particular Kokkos library that is at `YOUR_KOKKOS_INSTALL` for building your Kokkos Tools library, add the flag 
 `-DKokkos_DIR=${YOUR_KOKKOS_INSTALL}` to the `cmake ..` command shown above. This is particularly important when one wants to using third-party Kokkos Tool connector libraries like `nvtx-connector`.
