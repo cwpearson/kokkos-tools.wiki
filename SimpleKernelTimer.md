@@ -31,33 +31,35 @@ Consider the following code:
 
 int main(int argc, char* argv[]) {
   Kokkos::initialize(argc,argv);
-  int N = 100000000;
+  {
+    int N = 100000000;
   
-  Kokkos::View<double*> a("A",N);
-  Kokkos::View<double*> b("B",N);
-  Kokkos::View<double*> c("C",N);
+    Kokkos::View<double*> a("A",N);
+    Kokkos::View<double*> b("B",N);
+    Kokkos::View<double*> c("C",N);
   
-  Kokkos::parallel_for(N, KOKKOS_LAMBDA (const int& i) {
-    a(i) = 1.0*i;
-    b(i) = 1.5*i;
-    c(i) = 0.0;
-  });
-  
-  double result = 0.0;
-  for(int k = 0; k<50; k++) {
-    
-    Kokkos::parallel_for("AXPB", N, KOKKOS_LAMBDA (const int& i) {
-      c(i) = 1.0*k*a(i) + b(i);
+    Kokkos::parallel_for(N, KOKKOS_LAMBDA (const int& i) {
+      a(i) = 1.0*i;
+      b(i) = 1.5*i;
+      c(i) = 0.0;
     });
-    
-    double dot;
-    Kokkos::parallel_reduce("Dot", N, KOKKOS_LAMBDA (const int& i, double& lsum) {
-      lsum += c(i)*c(i);
-    },dot);
-    result += dot;
   
+    double result = 0.0;
+    for(int k = 0; k<50; k++) {
+    
+      Kokkos::parallel_for("AXPB", N, KOKKOS_LAMBDA (const int& i) {
+        c(i) = 1.0*k*a(i) + b(i);
+      });
+    
+      double dot;
+      Kokkos::parallel_reduce("Dot", N, KOKKOS_LAMBDA (const int& i, double& lsum) {
+        lsum += c(i)*c(i);
+      },dot);
+      result += dot;
+  
+    }
+    printf("Result: %lf\n",result);
   }
-  printf("Result: %lf\n",result);
   Kokkos::finalize();
 }
 ```
