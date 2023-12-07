@@ -31,38 +31,40 @@ Consider the following code:
 
 int main(int argc, char* argv[]) {
   Kokkos::initialize(argc,argv);
-  int N = 10000000;
+  {
+    int N = 10000000;
   
-  Kokkos::Profiling::pushRegion("Initialization");
-  Kokkos::View<double*> a("A",N);
-  Kokkos::View<double*> b("B",N);
-  Kokkos::View<double*> c("C",N);
+    Kokkos::Profiling::pushRegion("Initialization");
+    Kokkos::View<double*> a("A",N);
+    Kokkos::View<double*> b("B",N);
+    Kokkos::View<double*> c("C",N);
   
-  Kokkos::parallel_for(N, KOKKOS_LAMBDA (const int& i) {
-    a(i) = 1.0*i;
-    b(i) = 1.5*i;
-    c(i) = 0.0;
-  });
-  Kokkos::Profiling::popRegion();
-
-  double result = 0.0;
-  Kokkos::Profiling::pushRegion("MainLoop");
-  for(int k = 0; k<5; k++) {
-    Kokkos::Profiling::pushRegion("Iteration");
-    Kokkos::parallel_for("AXPB", N, KOKKOS_LAMBDA (const int& i) {
-      c(i) = 1.0*k*a(i) + b(i);
+    Kokkos::parallel_for(N, KOKKOS_LAMBDA (const int& i) {
+      a(i) = 1.0*i;
+      b(i) = 1.5*i;
+      c(i) = 0.0;
     });
-    
-    double dot;
-    Kokkos::parallel_reduce("Dot", N, KOKKOS_LAMBDA (const int& i, double& lsum) {
-      lsum += c(i)*c(i);
-    },dot);
-    result += dot;
     Kokkos::Profiling::popRegion();
-  }
-  Kokkos::Profiling::popRegion();
 
-  printf("Result: %lf\n",result);
+    double result = 0.0;
+    Kokkos::Profiling::pushRegion("MainLoop");
+    for(int k = 0; k<5; k++) {
+      Kokkos::Profiling::pushRegion("Iteration");
+      Kokkos::parallel_for("AXPB", N, KOKKOS_LAMBDA (const int& i) {
+        c(i) = 1.0*k*a(i) + b(i);
+      });
+    
+      double dot;
+      Kokkos::parallel_reduce("Dot", N, KOKKOS_LAMBDA (const int& i, double& lsum) {
+        lsum += c(i)*c(i);
+      },dot);
+      result += dot;
+      Kokkos::Profiling::popRegion();
+    }
+    Kokkos::Profiling::popRegion();
+
+    printf("Result: %lf\n",result);
+  }
   Kokkos::finalize();
 }
 ```
