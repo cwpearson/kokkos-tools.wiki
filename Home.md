@@ -111,7 +111,7 @@ void foo() {
 
 #### Vendor-provided 
 
-* [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
+* [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/nvtxConnector)
 
     Provides Kokkos Kernel Names to nvtx, so that analysis can be performed on a per kernel basis. This was previously called the nvprof-connector.
 
