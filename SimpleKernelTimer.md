@@ -2,7 +2,7 @@
 
 Simple Kernel Timer provides statistics about Kernel execution time (parallel regions). It records number of calls to a kernel as well as its total execution time. If the developer provides a string label for the parallel region it is used as identifier. Otherwise the C++ type name of the functor or lambda is used. 
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/tools/simple-kernel-timer>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/simple-kernel-timer>
 
 ## Compilation
 
