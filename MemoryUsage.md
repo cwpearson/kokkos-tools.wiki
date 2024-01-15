@@ -2,7 +2,7 @@
 
 The tool provides a timeline of memory usage for each individual Kokkos Memory Space.
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/memory-usage>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/profiling/memory-usage>
 
 ## Compilation
 
