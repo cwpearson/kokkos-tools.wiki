@@ -1,12 +1,12 @@
 ## Tool Description
 
-VTuneConnector inserts instrumentation for Intel VTune. Kernels are marked through VTune's domain/frame interface.  That is a kernel is identified with a specific domain, with each individual call to the kernel being a frame of that domain. If the developer provides a string label for the parallel region it is used as the domain identifier. Otherwise the C++ type name of the functor or lambda is used. 
+The Kokkos Tools VTuneConnector inserts instrumentation for Intel VTune. Kernels are marked through VTune's domain/frame interface.  That is a kernel that is identified with a specific domain, with each individual call to the kernel being a frame of that domain. If the developer provides a string label for the parallel region, then it is used as the domain identifier. Otherwise, the C++ type name of the functor or lambda is used.
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/src/tools/vtune-connector>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/vtune-connector>
 
 ## Compilation
 
-The Makefile needs to know where VTune's home directory is. Other than that simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and link flags. 
+The Makefile needs to know where VTune's home directory is. Other than that, simply type `make` inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and link flags. Alternatively, you can use cmake to build the VTuneConnector along with other connectors, by creating a new folder and then typing `cmake ..`.
 
 ## Usage
 
