@@ -1,10 +1,14 @@
 # Summary 
 
- NVIDIA Nsight profiling tools are commonly used to profile and debug CUDA programs on NVIDIA GPUs. When running Kokkos parallel program with the CUDA backend(run on an NVIDIA GPU), how can one obtain that same profiling and debugging information in a way that is meaningful _with respect to the Kokkos program_? The Kokkos Tools `nvtx-connector` provides a solution to this. 
+NVIDIA Nsight profiling tools are commonly used to profile and debug CUDA programs on NVIDIA GPUs. When running a Kokkos parallel application program with the CUDA backend (run on an NVIDIA GPU), how can one obtain that same profiling and debugging information in a way that is meaningful _with respect to the Kokkos application program_? The Kokkos Tools `nvtx-connector` provides a solution to this. 
 
-# Purpose 
+You can find the nvtx-connector at:
 
-When applying NVIDIA nsight tools directly to a Kokkos parallel program, the output will give mangled names of Kokkos lbirary functions invoked. This is not meaningful or insightful to the user. The purpose of the Kokkos Tools connector nvtx-connector is to resolve mangling of names so that users can easily associate with each Kokkos kernel invoked the corresponding NVIDIA's nsight profiling and debugging generated. 
+<https://github.com/kokkos/kokkos-tools/develop/profiling/nvtx-connector>
+
+# Purpose
+
+When applying NVIDIA Nsight tools directly to a Kokkos parallel program, the output will give mangled names of Kokkos lbirary functions invoked. This is not meaningful or insightful to the user. The purpose of the Kokkos Tools connector nvtx-connector is to resolve mangling of names so that users can easily associate with each Kokkos kernel invoked the corresponding NVIDIA's nsight profiling and debugging generated. 
 
 # Functionality
 
