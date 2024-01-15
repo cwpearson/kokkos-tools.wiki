@@ -4,7 +4,7 @@ MemoryEvents tracks a timeline of allocation and deallocation events in Kokkos M
 
 Additionally, the tool provides a timeline of memory usage for each individual Kokkos Memory Space.
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/profiling/memory-events>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/memory-events>
 
 ## Compiling
 
