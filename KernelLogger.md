@@ -2,7 +2,7 @@
 
 Kernel Logger prints start and ends of kernels as well as entry and exist to profiling regions to the terminal during runtime. This can for example help for debugging if it is not clear where an application crashes.   
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/master/debugging/kernel-logger>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/debugging/kernel-logger>
 
 ## Compilation
 
