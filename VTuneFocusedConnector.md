@@ -2,7 +2,7 @@
 
 VTuneFocusedConnector works very similar to the [[VTuneConnector|VTuneConnector]] tool. The only difference is that it turns profiling via vtune off outside of frames. Note that the allowable frequency for this is not extremely high. It usually should only happen every few ms. Therefore this tool is often used in conjunction with the [[KernelFilter|KernelFilter]].
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/vtune-focused-connector>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/vtune-focused-connector>
 
 ## Compilation
 
