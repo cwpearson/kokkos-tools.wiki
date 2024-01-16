@@ -2,7 +2,7 @@
 
 KernelFilter provides a way to restrict other tools to analyze only a subset of kernels. 
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/src/tools/kernel-filter>
+The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/common/kernel-filter>
 
 ## Compilation
 
