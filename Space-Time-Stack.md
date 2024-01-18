@@ -6,7 +6,7 @@ This tool attempts to be a nice all-in-one implementation, combining some of the
 
 You can see the current version of the Kokkos Tools Space Time Stack at: 
 
-https://gitHub.com/kokkos/kokkos-tools/tree/develop/profiling/space-time-stack 
+https://github.com/kokkos/kokkos-tools/tree/develop/profiling/space-time-stack 
 
 # Why Should I Care?
 
