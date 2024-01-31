@@ -146,6 +146,10 @@ void foo() {
 
   This is a tool for automated tuning of a large variety of programming models and languages. It is available as a submodule in the Kokkos Tools git repository. It has a hook for Kokkos and sophisticated mechanisms to tune parameters of Kokkos functions' parameters, e.g., the team size in a Kokkos parallel_for. See [Apex](https://github.com/UO-OACISS/apex) for more information.
 
+* [Apollo](https://github.com/kokkos/kokkos-tools/wiki/Apex)
+
+This a tool that complements Apex. Apollo provides a framework ML-guided auto-tuning capabilities to tune arbitrary performance parameters. The Apollo Kokkos Tools connector allows for such a capability for Kokkos programs. 
+
 ### Automated Analysis
 
 * [Caliper](https://github.com/kokkos/kokkos-tools/wiki/Caliper) 
