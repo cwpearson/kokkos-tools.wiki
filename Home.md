@@ -82,7 +82,11 @@ void foo() {
 
 + **[[KernelFilter|KernelFilter]]**
 
-    A tool which is used in conjunction with analysis tools, to restrict them to a subset of the application.
+    A tool utility which is used in conjunction with analysis tools, to restrict the tooling to a subset of the application's Kokkos library functions. 
+
++ **[[KokkosSampler|KokkosSampler]]**
+
+   A tool utility which is used in conjunction with analysis tools, to restrict the tooling to samples of Kokkos kernel invocations.
 
 ### Memory Analysis
 + **[[MemoryHighWater|MemoryHighWater]]**
