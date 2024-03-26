@@ -84,7 +84,7 @@ void foo() {
 
     A tool utility which is used in conjunction with analysis tools, to restrict the tooling to a subset of the application's Kokkos library functions. 
 
-+ **[[KokkosSampler|KokkosSampler]]**
++ **[[KernelSampler|KernelSampler]]**
 
    A tool utility which is used in conjunction with analysis tools, to restrict the tooling to samples of Kokkos kernel invocations.
 
