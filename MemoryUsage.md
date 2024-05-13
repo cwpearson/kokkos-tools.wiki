@@ -93,3 +93,6 @@ This will produce the following output:
 0.400073 38.1 38.1 158.1
 0.433218 0.0 38.1 158.1
 ```
+
+
+Here, the information shown is Time, Size, HighWater and HighWater-Process. The Size is total memory of the Kokkos allocations. HighWater is the maximum so far of that Kokkos allocation. A high water mark is the maximum amount of memory that has been utilized from a memory allocation, often referred to as the maximum resident set size (max RSS). The HighWater-process is the maximum RSS as defined by Linux for the process.
