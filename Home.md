@@ -173,12 +173,13 @@ This a tool that complements Apex. Apollo provides a framework ML-guided auto-tu
     
 # Contributing 
 
-The Kokkos Tools developers welcome contributions from developers and users of Kokkos alike. We welcome contributions, particularly in the form of:
+The success of Kokkos Tools comes from having a collection of libraries built in-house and by the broader Kokkos community. The Kokkos Tools developers from the Kokkos team welcome contributions from other developers and from users of Kokkos alike. Contributions are welcome, particularly in the form of:
 
 1. Developing and improving on existing tools in the set of Kokkos Tools (each tool is a connector) 
 2. Creating and contributing a new tool (connector) to add to the set of tools 
 3. Improving documentation for Kokkos Tools
 4. Providing experiences of your Kokkos program use cases when using Kokkos Tools, telling about a success stories and/or failures with respect to Kokkos Tools.
+
 
 The Kokkos Tools developers have (1) general guidelines and overview of development in Kokkos Tools and (2) specific guidelines and tips for contributing via each of the four ways listed. The wiki page for the general guidelines is [[here|General Development]] and the wiki pages for specific guidelines are referenced in the paragraphs below. 
 
