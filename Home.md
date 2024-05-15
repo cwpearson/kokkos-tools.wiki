@@ -117,7 +117,11 @@ void foo() {
 
 * [nvtxConnector](https://github.com/kokkos/kokkos-tools/wiki/nvtxConnector)
 
-    Provides Kokkos Kernel Names to nvtx, so that analysis can be performed on a per kernel basis. This was previously called the nvprof-connector.
+    Provides Kokkos Kernel Names to nvtx so that analysis can be performed on a per-kernel basis. This was previously called the nvprof-connector.
+
+* [nvtxFocusedConnector](https://github.com/kokkos/kokkos-tools/wiki/nvtxFocusedConnector)
+
+  Like nvtxConnector but it turns profiling off for those kernels filtered out. It should be used in conjunction with the KernelFilter utility. This was previously called the nvprof-focused-connector.
 
 * [roctxConnector](https://github.com/kokkos/kokkos-tools/wiki/rocmConnector)
 
@@ -128,8 +132,8 @@ void foo() {
     Provides Kokkos Kernel Names to VTune so that analysis can be performed on a per-kernel basis.
 
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]:**
-    
-    Like VTuneConnector but turns profiling off outside of kernels. It should be used in conjunction with the KernelFilter tool. 
+
+  Like vTuneConnector but it turns profiling off for those kernels filtered out. It should be used in conjunction with the KernelFilter utility.
 
 #### Open-source
 + **[[Timemory|Timemory]]:**
