@@ -207,4 +207,4 @@ Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs
 
 
 1. Examples: You can find examples of Kokkos Tools being used at https://github.com/DavidPoliakoff/kokkos-tools-examples. 
-2. Go to Kokkos.org to see the top-level view of the Kokkos project. 
+2. Kokkos.org has a top-level view of the Kokkos project. It has a page on Kokkos Tools at https://kokkos.org/about/tools/.
