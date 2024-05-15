@@ -187,3 +187,18 @@ For items 1 and 2, one contributes by first identifying the problem by [[creatin
 For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you can, provide suggestions to the Kokkos Team slack channel. For 3, you can also submit a PR for the files involving documentation in the Kokkos Tools repo, e.g., README.md, Build.md. For 4, if appropriate, the Kokkos Tools developers will showcase them in Kokkos Tools tutorials and other presentations, with your permission. 
 
 
+# Related Projects on Tools for Kokkos 
+
+Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs. Each of the libraries of Kokkos Tools hooks directly into the Kokkos runtime library. There are other projects that also support tooling for Kokkos. These are laid out here. 
+
+
+1. HPCToolKit for Kokkos - POC: John Mellor-Crummey (johnmc@rice.edu)
+2. TAU support for Kokkos - POC: Sameer Shende (sameer@cs.uoregon.edu)
+3. Automated Testing and Analysis of Kokkos Programs - POC: Vivek Kale (vlkale@sandia.gov)
+
+
+# Tutorials 
+
+If you would like to learn about Kokkos Tools in a formal format, tutorials are available. You can find a good overview of all tooling support for Kokkos (including Kokkos TOols) in the slides and recording at NERSC 2024 Advanced Kokkos Tutorial: 
+
+You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profiling/Kokkos-Profiling.pdf for slides for an overview of Kokkos Tools. A more in depth discussion is in the YouTube video here: https://www.youtube.com/watch?v=MH6zFYGw0HU. See the latest tutorials at github.com/kokkos/kokkos-tutorials.
