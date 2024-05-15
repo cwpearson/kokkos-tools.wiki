@@ -188,9 +188,9 @@ For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you ca
 
 # Tutorials 
 
-If you would like to learn about Kokkos Tools in a formal format, tutorials are available. You can find a good overview of all tooling support for Kokkos (including Kokkos TOols) in the slides and recording at NERSC 2024 Advanced Kokkos Tutorial: 
+If you would like to learn about Kokkos Tools in a formal format, tutorials are available. You can find a good overview of all tooling support for Kokkos (including Kokkos TOols) in the slides and recording at NERSC 2024 Advanced Kokkos Tutorial: https://www.nersc.gov/users/training/past-training-events/2024/portability-series-kokkos-apr2024/
 
-You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profiling/Kokkos-Profiling.pdf for slides for an overview of Kokkos Tools. A more in depth discussion is in the YouTube video here: https://www.youtube.com/watch?v=MH6zFYGw0HU. See the latest tutorials at github.com/kokkos/kokkos-tutorials. 
+You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profiling/Kokkos-Profiling.pdf for slides for an overview of Kokkos Tools. A more in depth discussion is in the YouTube video here: https://www.youtube.com/watch?v=MH6zFYGw0HU. See the latest tutorials at https://github.com/kokkos/kokkos-tutorials. 
 
 
 
@@ -200,11 +200,11 @@ Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs
 
 
 1. HPCToolKit for Kokkos - POC: John Mellor-Crummey (johnmc@rice.edu)
-2. TAU support for Kokkos - POC: Sameer Shende (sameer@cs.uoregon.edu)
+2. [Tau support for Kokkos](https://ieeexplore.ieee.org/document/8955674) - POC: Sameer Shende (sameer@cs.uoregon.edu)
 3. [Automated Testing of Kokkos Programs](https://github.com/sandialabs/xstack-klokkos/) - POC: Vivek Kale (vlkale@sandia.gov)
 
 # Additional Resources 
 
 
 1. Examples: You can find examples of Kokkos Tools being used at https://github.com/DavidPoliakoff/kokkos-tools-examples. 
-2. Kokkos.org has a top-level view of the Kokkos project, with a [page on Kokkos Tools.](https://kokkos.org/about/tools/)
+2. Kokkos.org has a top-level view of the Kokkos project, with a [page on Kokkos Tools](https://kokkos.org/about/tools/).
