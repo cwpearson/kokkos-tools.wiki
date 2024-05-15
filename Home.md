@@ -200,7 +200,7 @@ You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profil
 Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs. Each of the libraries of Kokkos Tools hooks directly into the Kokkos runtime library. There are other projects that also support tooling for Kokkos. These are laid out here. 
 
 
-1. HPCToolKit for Kokkos - POC: John Mellor-Crummey (johnmc@rice.edu)
+1. [HPCToolkit for Kokkos](hpctoolkit.org) - POC: John Mellor-Crummey (johnmc@rice.edu)
 2. [Tau support for Kokkos](https://ieeexplore.ieee.org/document/8955674) - POC: Sameer Shende (sameer@cs.uoregon.edu)
 3. [Automated Testing of Kokkos Programs](https://github.com/sandialabs/xstack-klokkos/) - POC: Vivek Kale (vlkale@sandia.gov)
 
