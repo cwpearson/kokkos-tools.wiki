@@ -19,6 +19,7 @@
 
 ### 3rd Party Profiling Tool Hooks
 + **[[nvtxConnector|nvtxConnector]]**
++ **[[nvtxFocusedConnector|nvtxFocusedConnector]]**
 + **[[rocmConnector|rocmConnector]]**
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
