@@ -201,7 +201,7 @@ Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs
 
 1. HPCToolKit for Kokkos - POC: John Mellor-Crummey (johnmc@rice.edu)
 2. TAU support for Kokkos - POC: Sameer Shende (sameer@cs.uoregon.edu)
-3. [https://github.com/sandialabs/xstack-klokkos/](Automated Testing of Kokkos programs) - POC: Vivek Kale (vlkale@sandia.gov)
+3. [Automated Testing of Kokkos Programs](https://github.com/sandialabs/xstack-klokkos/) - POC: Vivek Kale (vlkale@sandia.gov)
 
 # Additional Resources 
 
