@@ -16,11 +16,11 @@ Due to very large amounts of data gathered, often 10s of TB per day, the LDMS Ko
 # Configuring the Sampler 
   * The following environment variables can be adjusted by users in their run scripts, for example:
     ```
-      export KOKKOS_TOOLS_SAMPLER_RATE=4
+      export KOKKOS_TOOLS_SAMPLER_SKIP=4
       export KOKKOS_TOOLS_SAMPLER_PROB=20.6
-      export KOKKOS_LDMS_VERBOSE=0 
+      export KOKKOS_LDMS_VERBOSE=0
     ```
-  * The tool's environment variable `KOKKOS_TOOLS_SAMPLER_probability` sets the sampling rate of kernel function calls. It is associated with the sampler utility to be used in conjunction with the LDMS connector. The default is set to 1%. 
+  * The tool's environment variable `KOKKOS_TOOLS_SAMPLER_PROB` sets the sampling rate of kernel function calls. It is associated with the sampler utility to be used in conjunction with the LDMS connector. The default is set to 1%. Currently, one can use either the sampler skip rate or the sampler probability. 
   * The tool's environment variable `KOKKOS_LDMS_VERBOSE` prints all Kokkos messages that are sent to LDMS to an output file when set to a non-zero integer. 
 
 # Storage of Sampled Data
