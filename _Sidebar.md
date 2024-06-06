@@ -18,12 +18,14 @@
 + **[[KernelLogger|KernelLogger]]**
 
 ### 3rd Party Profiling Tool Hooks
+
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[nvtxFocusedConnector|nvtxFocusedConnector]]**
 + **[[rocmConnector|rocmConnector]]**
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[Timemory|Timemory]]**
++ **[[ScoreP|ScoreP]]**
 
 ### Automated Tuning
 + **[[Apex|Apex]]**
