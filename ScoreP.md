@@ -1,7 +1,7 @@
-# Purpose
+
 ScoreP (score-p.org) is a performance measurement infrastructure for parallel application programs. The ScoreP Kokkos Tools connector is a TPL library of Kokkos Tools that offers ScoreP's capabilities to Kokkos applications. The Kokkos Tools connector invokes ScoreP's functions in the callbacks corresponding to Kokkos library functions, e.g., `Kokkos::parallel_for()`. 
 
-# Online Documentation and Resources 
+# Online Resources 
 
 One can find tutorials and documentation for ScoreP here: 
 
