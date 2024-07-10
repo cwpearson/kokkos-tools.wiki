@@ -1,12 +1,14 @@
 ## Tool Description
 
-Simple Kernel Timer provides statistics about Kernel execution time (parallel regions). It records number of calls to a kernel as well as its total execution time. If the developer provides a string label for the parallel region it is used as identifier. Otherwise the C++ type name of the functor or lambda is used. 
+Simple Kernel Timer provides statistics about Kernel execution time (parallel regions). It records number of calls to a kernel as well as its total execution time. If the developer provides a string label for the parallel region it is used as identifier. Otherwise, the C++ type name of the functor or lambda is used. Note that fencing is always turned on for the simple-kernel-timer’s callbacks.
 
 The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/simple-kernel-timer>
 
 ## Compilation
 
 Simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
+
+One can also use the cmake build system. The simple-kernel-timer is one of the tools that the Kokkos Tools CMake  build system builds by default.
 
 ## Usage
 
