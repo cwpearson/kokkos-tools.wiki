@@ -1,22 +1,36 @@
-# Summary
+# Summary 
 
-This Kokkos Tool connector of the Kokkos Tool Set is for providing a fine-grained quantitative answer to two top-level questions on efficiency of a Kokkos parallel program: (1) _how efficient_ is my parallel program need to finish its work on a parallel computer, and (2) _what parts_ is it most efficient? 
-
-This tool attempts to be a nice all-in-one implementation, combining some of the features of other tools. As the beginning of the name implies, it prints information about both runtime and memory usage of a Kokkos program. As the end of the name of this tool implies (i.e, 'stack'), this tool presents this information on efficiency of space and time in a way that allows arbitrary nesting of regions as defined by `Kokkos::Profiling::pushRegion` and `Kokkos::Profiling::popRegion`. 
+This tool presents information on a Kokkos program's efficiency w.r.t. space (memory) and execution time for arbitrarily nested regions of the program. 
 
 You can see the current version of the Kokkos Tools Space Time Stack at: 
 
 https://github.com/kokkos/kokkos-tools/tree/develop/profiling/space-time-stack 
 
+
+# Description
+
+This is an essential Kokkos Tool library from the set of Kokkos Tools that provides a fine-grained quantitative answer to two top-level questions on efficiency of a parallel program: 
+
+(1) _how efficient_ is my parallel program in finishing its work on a parallel computer? 
+(2) for  _what part_ is it least efficient?
+
+and it additionally facilitates to provide a quantitative answer to the question of how the answers to (1) and (2) compare across two different platforms.
+
+This tool attempts to be a nice all-in-one implementation, combining some of the features of other tools. As the beginning of the name implies, it prints information about both runtime and memory usage of a Kokkos program. As the end of the name of this tool implies (i.e, 'stack'), this tool presents this information on efficiency of space and time in a way that allows arbitrary nesting of regions as defined by `Kokkos::Profiling::pushRegion` and `Kokkos::Profiling::popRegion`. 
+
+
 # Why Should I Care?
 
-To assess and understand efficiency of a program (work, or sequence of steps, algorithm) running on a computer (process), one needs answer to the question of how long (time) and how much stuff (space) the program needed to finish its work on computer, and what time periods (regions) it took the longest and used the most stuff. 
+To assess and understand efficiency of a computer program (work, or sequence of steps, algorithm) running on a computer (process), one needs answer to the question of how long (time) and how much stuff (space) the program needed to finish its work on computer, and what parts of the program's computation (regions) that program took the longest and used the most stuff. 
 
-A serial algorithm's efficiency run on a Turing machine is assessed by its time complexity and space complexity. When that algorithm is implemented as a computer program and run on a computer, one can expect that trends in its execution time and memory usage given a particular problem size roughly follows the order of growth in space and time complexity. The same cannot be said for parallel algorithms and parallel programs runs on a parallel computer, due to complexities introduced by parallelism on a node of a supercomputer, and challenges in parallel programming. Having a tool to understand where time and space is spent is especially critical to ensuring parallel programs run as efficiently as possible. 
+A serial algorithm's efficiency run on a Turing machine is assessed by its time complexity and space complexity. When that algorithm is implemented as a computer program and run on a computer, one can expect that trends in its execution time and memory usage given a particular problem size roughly follows the order of growth in space and time complexity. 
 
-One can use the vendor-specific profiler tools, e.g., `rocprof` or `nvprof`, to obtain this information, depending on the backend used, e.g., HIP, CUDA, respectively. However, there are problems with doing this for analyzing a Kokkos parallel program. The first problem is name mangling of the Kokkos function in these profiles, making it hard for a user to understand what Kokkos function in their Kokkos program is actually being profiled. The second problem is that one cannot always properly do an apples-to-apples comparison of time spent in a particular function across backends run on different platforms, as different profiling tools will support different granularity of detail in the profiling and show different information.
+The same cannot be said for parallel algorithms and parallel programs runs on a parallel computer, due to complexities introduced by parallelism on a node of a supercomputer, and challenges in parallel programming. Having a tool to understand where time and space is spent is especially critical to ensuring parallel programs run as efficiently as possible.
+
+Such a tool is even more important _performance portable_ parallel program (and specifically a _Kokkos_ parallel program). One can obtain a information similar to what Kokkos Tools Space-Time-Stack provides using the vendor-specific profiler tools for native GPU programming, e.g., `roctx`  for HIP, `nvtx` for CUDA. However, there are problems with doing this for analyzing a Kokkos parallel program.  The first problem is name mangling of the Kokkos function in these profiles, making it hard for a user to understand what Kokkos function in their Kokkos program is actually being profiled. The second problem is that one cannot always properly do an apples-to-apples comparison of time spent in a particular function across backends run on different platforms, as different profiling tools will support different granularity of detail in the profiling and show different information.Kokkos programmers want to compare efficiency of their program and the parts of the program across two different platforms (where one platform has a node with a one vendor's GPU and the other has a node with a different vendor's GPU).
 
 # Key Features 
+
 The fundamental questions on efficiency for any (parallel) computer program are: 
 
 (1) How much time (in the form of wall clock time, measured in seconds) did my program take in each part of the program? 
@@ -31,7 +45,7 @@ One can control the detail of information needed when profiling through an envir
 
 ## Compilation
 
-There are two ways to build this tool for use in your Kokkos program. The first way is through `make` command via the provided Makefile. The second is via `cmake` via the provided CMakeLists.txt file. The cmake build system is newer and is actively being developed. 
+There are two ways to build this tool for use in your Kokkos program. The first way is through `make` command via the provided Makefile. The second is via `cmake` via the provided CMakeLists.txt file. Building using CMake is the recommended way to build this tool library. 
 
 ### Using Makefile 
 
@@ -62,7 +76,7 @@ Type `export KOKKOS_TOOLS_LIBS=kp_space_time_stack.so; myKokkosApp.exe`.
 
 Type `myKokkosApp.exe --kokkos-tools-libs='kp_space_time_stack.so'`.
 
-## Output
+## Sample Output
 
 The following is example output from this tool for a two-rank MPI job that heavily leverages Kokkos:
 
