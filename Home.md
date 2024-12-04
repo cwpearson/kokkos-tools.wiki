@@ -95,7 +95,7 @@ void foo() {
 
 + **[[MemoryUsage|MemoryUsage]]**
 
-    Generates a per Memory Space timeline of memory utilization. 
+    Generates a timeline of memory utilization for each Memory Space and data transferred between Memory Spaces. 
 
 + **[[MemoryEvents|MemoryEvents]]** 
 
