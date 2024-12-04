@@ -26,9 +26,9 @@ This tool stores 24 bytes per allocation and deallocation for the timeline.
 
 ## Output
 
-The MemoryEvents tool will generate one for file for each active memory space with the utilization timeline. The files are named `HOSTNAME-PROCESSID.mem_events` and `HOSTNAME-PROCESSID-MEMSPACE.memspace_usage`
+The MemoryUsage tool will generate one for file for each active Kokkos Memory Space with the utilization timeline, and the files are in the form `HOSTNAME-PROCESSID-MEMSPACE.memspace_usage`. It will also generate output on the total memory transferred between all Memory Spaces. 
 
-### Example Output
+## Example
 
 Consider the following code:
 ```C++
