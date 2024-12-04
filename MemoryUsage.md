@@ -11,7 +11,7 @@ Simply type `make` inside the source directory. When compiling for specific plat
 
 
 ### Via `CMake`
-One can also use the cmake build system. Create a build directory and go to that directory. Type ccmake .. to ensure that kp_memory_memory_usage is in the list of profilers. Then, type cmake ..; make -j; sudo make install to build the profiler.
+One can also use the cmake build system. Create a build directory and go to that directory. Type ccmake .. to ensure that kp_memory_usage is in the list of profilers. Then, type cmake ..; make -j; sudo make install to build the profiler.
 
 ## Usage
 
