@@ -1,7 +1,6 @@
 # Kokkos Tools
 
-
-Kokkos Tools provides a lightweight set of profiling and debugging tools and utilities to enhance application programmer productivity in developing Kokkos performance portable parallel programs. Kokkos Tools provides a tools interface with instrumentation hooks built directly into the Kokkos runtime. Compared to 3rd party tools, Kokkos Tools provides much cleaner and more context-specific information: in particular, the tools allow kernel-centric analysis and they use labels provided to Kokkos objects, e.g., Kokkos kernel launches and Kokkos Views.
+Kokkos Tools serves to provide a set of lightweight of profiling and debugging tools and utilities to enhance application programmer productivity in developing Kokkos performance portable parallel programs. Kokkos Tools facilitates for such a set of tools via a tools interface with instrumentation hooks built directly into the Kokkos runtime. Compared to 3rd party tool libraries, e.g., roctx, nvtx, Kokkos Tools provides much cleaner and more context-specific information: in particular, the tool libraries of Kokkos Tools allow kernel-centric analysis and they use labels provided to Kokkos objects, e.g., Kokkos kernel launches and Kokkos Views.
 
 Under most circumstances, the profiling hooks are compiled into Kokkos executables by default. That means the set of tools works for your existing Kokkos application programs, assuming that the version for the profiling hooks is compatible with the tools version. No recompilation or changes to your build procedures are required.
 
@@ -9,9 +8,9 @@ Note: `Kokkos_ENABLE_LIBDL` must be on to load profiling hooks dynamically. It s
 
 ## General Use
 
-To use one of the tools, you have to compile it, which will generate a dynamic library. Then, just before executing the Kokkos application, you have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library. Let us say that you are in the directory of your application and want a reproducible run of random sample of half the memory events for each Kokkos kernel library function. You first need to build the sampler utility in Kokkos Tools and memory events Kokkos Tools.
+To use one of the tools, you have to compile it, which will generate a dynamic library. Then, just before executing the Kokkos application, you have to set the environment variable `KOKKOS_TOOLS_LIBS` to point to the dynamic library. Let us say that you are in the directory of your application and want a reproducible run of random sample of half the memory events for each Kokkos kernel library function. You first need to build the sampler utility and memory events in Kokkos Tools.
 
-To build the libraries with `cmake` , you must go to the source directory of Kokkos Tools, say, `YOUR_KTO_SRC_DIR` and then go into the subdirectory of that particular utility and the tool, and type `cmake ..` with the appropriate place that you want the libraries to be installed, say, `YOUR_KTO_INSTALL`, to configure the build and install of the libraries. 
+To build the libraries with CMake, you must go to the source directory of Kokkos Tools, say, `YOUR_KTO_SRC_DIR`, and then go into the subdirectory of that particular utility and the tool, and type `cmake ..` with the appropriate place that you want the libraries to be installed, say, `YOUR_KTO_INSTALL`, to configure the build and install of the libraries. Specifically, you type on the command-line:
 
 ```
 cd ${YOUR_KTO_SRC_DIR}; mkdir mybuild; cmake ..` -DCMAKE_INSTALL_PREFIX=${YOUR_KTO_INSTALL}'
@@ -19,29 +18,30 @@ cd ${YOUR_KTO_SRC_DIR}; mkdir mybuild; cmake ..` -DCMAKE_INSTALL_PREFIX=${YOUR_K
 
 If the above is successful, you then type `make; make install` to actually build and install Kokkos Tools on your machine. 
 
-Then, go back to your application code directory, and set Kokkos_TOOLS_LIBS to a library with the sampling utility and the memory event dynamic library.
+Then, go back to your application code directory, and set `KOKKOS_TOOLS_LIBS` to a library with the sampling utility and the memory event dynamic library, as follows: 
+
 ```
 cd -; export KOKKOS_TOOLS_LIBS='${YOUR_KTO_INSTALL}/libkp_kokkos_sampler.so;${YOUR_KTO_INSTALL}/libkp_memory_events.so'
 ```
 
-set any options for the tool and utility such as the sampling skip rate of 2 (every other Kokkos kernel invocation) and global fencing to capture state of memory events: 
+Before running, set any options for the tool and utility such as the sampling skip rate of 2 (every other Kokkos kernel invocation) and global fencing to capture state of memory events: 
 ```
 export KOKKOS_TOOLS_SAMPLER_SKIP=2;  export KOKKOS_TOOLS_GLOBALFENCES=1; 
 ```
 
-and then run your application normally, e.g., in Bash: 
+With this, you then run your application normally, e.g., in Bash: 
 
 ```
-myKokkosApp.exe;
+./myKokkosApp.exe;
 ```
 
 
-### Using a Kokkos Tool
+### Using Kokkos Tools with a Particular Kokkos Library
 
 To use a particular Kokkos library that is at `YOUR_KOKKOS_INSTALL` for building your Kokkos Tools library, add the flag 
 `-DKokkos_ROOT=${YOUR_KOKKOS_INSTALL}` to the `cmake ..` command shown above. This is particularly important when one wants to using third-party Kokkos Tool connector libraries like `nvtx-connector`.
 
-### Specifying Kokkos Tools as a Flag
+### Specifying a Kokkos Tools Library as a Flag to a Kokkos Application
 Alternative to the environment variable, one can pass a parameterized flag to a Kokkos program executable `--kokkos-tools-library`, e.g., in Bash:
  
 ```
@@ -50,10 +50,9 @@ myApp.exe --kokkos-tools-library='${YOUR_KTO_SRC_DIR}/kokkos-tools/src/tools/mem
 
 Many of the tools of Kokkos Tools will produce an output file which uses the hostname as well as the process id as part of the filename. 
 
-
 ### Using Makefiles
 
-Though using cmake is recommended to build the dynamic libraries for tool utilities and tools, you can also use the Makefiles if you wish. Instead of using any cmake commands mentioned in the above, you would do the following: 
+Though using CMake is recommended to build the dynamic libraries for tool utilities and tools, you can also use the Makefiles if you wish. Instead of using any CMake commands mentioned in the above, you would do the following: 
 
 ```
 cd ${YOUR_KTO_SRC_DIR}; cd profiling/memory-events; make; cd ../../common/kokkos-sampler/; make;
@@ -189,7 +188,7 @@ For 3 and 4, please email vlkale@sandia.gov and crtrott@sandia.gov or, if you ca
 
 # Tutorials 
 
-If you would like to learn about Kokkos Tools in a formal format, tutorials are available. You can find a good overview of all tooling support for Kokkos (including Kokkos TOols) in the slides and recording at NERSC 2024 Advanced Kokkos Tutorial: https://www.nersc.gov/users/training/past-training-events/2024/portability-series-kokkos-apr2024/
+If you would like to learn about Kokkos Tools in a formal format, tutorials are available. You can find a good overview of all tooling support for Kokkos (including Kokkos Tools) in the slides and recording at NERSC 2024 Advanced Kokkos Tutorial: https://www.nersc.gov/users/training/past-training-events/2024/portability-series-kokkos-apr2024/
 
 You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profiling/Kokkos-Profiling.pdf for slides for an overview of Kokkos Tools. A more in depth discussion is in the YouTube video here: https://www.youtube.com/watch?v=MH6zFYGw0HU. See the latest tutorials at https://github.com/kokkos/kokkos-tutorials. 
 
@@ -199,13 +198,11 @@ You can also look at https://github.com/kokkos/kokkos-tutorials/blob/main/Profil
 
 Kokkos Tools provides the gateway to analysis and improvement of Kokkos Programs. Each of the libraries of Kokkos Tools hooks directly into the Kokkos runtime library. There are other projects that also support tooling for Kokkos. These are laid out here. 
 
-
 1. [HPCToolkit for Kokkos](hpctoolkit.org) - POC: John Mellor-Crummey (johnmc@rice.edu)
 2. [Tau support for Kokkos](https://ieeexplore.ieee.org/document/8955674) - POC: Sameer Shende (sameer@cs.uoregon.edu)
 3. [Automated Testing of Kokkos Programs](https://github.com/sandialabs/xstack-klokkos/) - POC: Vivek Kale (vlkale@sandia.gov)
 
 # Additional Resources 
-
 
 1. Examples: You can find examples of Kokkos Tools being used at https://github.com/DavidPoliakoff/kokkos-tools-examples. 
 2. Kokkos.org has a top-level view of the Kokkos project, with a [page on Kokkos Tools](https://kokkos.org/about/tools/).
