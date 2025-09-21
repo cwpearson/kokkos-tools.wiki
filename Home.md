@@ -155,7 +155,7 @@ void foo() {
 
 * [Apollo](https://github.com/kokkos/kokkos-tools/wiki/Apex)
 
-This a tool that complements Apex. Apollo provides a framework ML-guided auto-tuning capabilities to tune arbitrary performance parameters. The Apollo Kokkos Tools connector allows for such a capability for Kokkos programs. 
+   This a tool that complements Apex. Apollo provides a framework ML-guided auto-tuning capabilities to tune arbitrary performance parameters. The Apollo Kokkos Tools connector allows for such a capability for Kokkos programs. 
 
 ### Automated Analysis
 
