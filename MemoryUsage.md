@@ -1,57 +1,79 @@
-## Tool Description
+## Purpose
 
-The tool provides a timeline of memory usage for each individual Kokkos Memory Space.
+MemoryUsage tracks a chronological timeline of memory utilization for each active Kokkos memory space. On every Kokkos allocation and deallocation event, it records the timestamp, current allocated bytes in that memory space, and the host process maximum resident set size (RSS).
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/memory-usage>
+At finalization, the tool writes one plain-text timeline file per memory space showing current Kokkos allocation size, the running high-water mark for that memory space, and the host process RSS high-water mark in megabytes. Unlike MemoryEvents, it does not store individual allocation pointers, labels, or profiling regions, using 24 bytes of memory per allocation or deallocation event.
 
-## Compilation
+## Build
 
-### Via Makefile
-Simply type `make` inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and compiler flags. 
+Build the specific tool target with CMake:
 
-
-### Via CMake
-One can also use the cmake build system. Create a build directory and go to that directory. Type `ccmake ..` to ensure that `kp_memory_usage` is in the list of profilers. Then, type `cmake ..; make -j; sudo make install` to build the profiler.
-
-## Usage
-
-This is a standard tool which does not yet support tool chaining. In Bash, do:
-
-```
-export KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/kp_memory_usage.so
-./application COMMANDS
+```bash
+cmake -S . -B build
+cmake --build build --parallel --target kp_memory_usage
 ```
 
-This tool stores 24 bytes per allocation and deallocation for the timeline.
+This produces the profiling shared library `libkp_memory_usage.so` (or `libkp_memory_usage.dylib` on macOS). No separate post-processing executables are built or required.
 
-## Output
+Optional monolithic build mode is controlled by `KokkosTools_ENABLE_SINGLE`. In that mode, the profiler name associated with this tool is `memory-usage`.
 
-The MemoryUsage tool will generate one for file for each active Kokkos Memory Space with the utilization timeline, and the files are in the form `HOSTNAME-PROCESSID-MEMSPACE.memspace_usage`. It will also generate output on the total memory transferred between all Memory Spaces. 
+## Use
 
-## Example
+Load the tool with `KOKKOS_TOOLS_LIBS`:
 
-Consider the following code:
-```C++
-#include<Kokkos_Core.hpp>
+```bash
+export KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/libkp_memory_usage.so
+./application
+```
 
-  typedef Kokkos::View<int*,Kokkos::CudaSpace> a_type;
-  typedef Kokkos::View<int*,Kokkos::CudaUVMSpace> b_type;
-  typedef Kokkos::View<int*,Kokkos::CudaHostPinnedSpace> c_type;
+Or with the Kokkos command-line option:
 
-int main() {
-  Kokkos::initialize();
+```bash
+./application --kokkos-tools-libs={PATH_TO_TOOL_DIRECTORY}/libkp_memory_usage.so
+```
+
+The current implementation records only:
+
+- `Kokkos::Profiling::allocateData`
+- `Kokkos::Profiling::deallocateData`
+
+The tool does not print to `stdout` during initialization or finalization. At `Kokkos::finalize()`, it writes one file per active Kokkos memory space per process in the current working directory named `HOSTNAME-PID-MEMSPACE.memspace_usage`.
+
+Each row in `HOSTNAME-PID-MEMSPACE.memspace_usage` corresponds to an allocation or deallocation in `MEMSPACE` and contains four whitespace-separated columns:
+
+- `Time(s)`: elapsed time in seconds since tool initialization
+- `Size(MB)`: current total size of live Kokkos allocations in `MEMSPACE` (in MiB, i.e., $\text{bytes} / 1024^2$)
+- `HighWater(MB)`: maximum `Size(MB)` observed so far in `MEMSPACE`
+- `HighWater-Process(MB)`: host process maximum resident set size (RSS) reported by `getrusage(RUSAGE_SELF, ...)`
+
+The tool does not accept any environment variables or `--kokkos-tools-args` arguments to adjust its behavior, and no post-processing utilities are needed because the output files are plain text.
+
+## Example Output
+
+Consider the following program, which repeatedly allocates and deallocates views in `CudaSpace`, `CudaUVMSpace`, and `CudaHostPinnedSpace`:
+
+```cpp
+#include <Kokkos_Core.hpp>
+
+using a_type = Kokkos::View<int*, Kokkos::CudaSpace>;
+using b_type = Kokkos::View<int*, Kokkos::CudaUVMSpace>;
+using c_type = Kokkos::View<int*, Kokkos::CudaHostPinnedSpace>;
+
+int main(int argc, char* argv[]) {
+  Kokkos::initialize(argc, argv);
   {
     int N = 10000000;
-    for(int i =0; i<2; i++) { 
-      a_type a("A",N);
+    for (int i = 0; i < 2; i++) {
+      a_type a("A", N);
       {
-
-        b_type b("B",N);
-        c_type c("C",N);
-        for(int j =0; j<N; j++) {
-          b(j)=2*j;
-          c(j)=3*j;
-        }
+        b_type b("B", N);
+        c_type c("C", N);
+        Kokkos::parallel_for(
+            "init_bc", N, KOKKOS_LAMBDA(const int j) {
+              b(j) = 2 * j;
+              c(j) = 3 * j;
+            });
+        Kokkos::fence();
       }
     }
   }
@@ -59,40 +81,49 @@ int main() {
 }
 ```
 
-This will produce the following output:
+Running this program with `libkp_memory_usage.so` loaded produces three per-space usage files in the current working directory at `Kokkos::finalize()` (captured from an actual run on a CUDA-enabled Kokkos build; timestamps, hostnames, and PIDs will vary by run):
 
-**HOSTNAME-PROCESSID-Cuda.memspace_usage**
-```
+**`HOSTNAME-PID-Cuda.memspace_usage`**
+
+```text
 # Space Cuda
 # Time(s)  Size(MB)   HighWater(MB)   HighWater-Process(MB)
-0.311913 0.0 0.0 81.8
-0.312108 0.0 0.0 81.8
-0.312667 38.2 38.2 81.8
-0.379795 0.0 38.2 158.1
-0.380185 38.2 38.2 158.1
-0.444391 0.0 38.2 158.1
+0.000095 38.1 38.1 133.3
+0.042525 0.0 38.1 171.6
+0.043547 38.1 38.1 171.6
+0.090636 0.0 38.1 171.6
 ```
 
-**HOSTNAME-PROCESSID-CudaUVM.memspace_usage**
-```
+**`HOSTNAME-PID-CudaUVM.memspace_usage`**
+
+```text
 # Space CudaUVM
 # Time(s)  Size(MB)   HighWater(MB)   HighWater-Process(MB)
-0.317260 38.1 38.1 81.8
-0.377285 0.0 38.1 158.1
-0.384785 38.1 38.1 158.1
-0.441988 0.0 38.1 158.1
+0.000203 38.1 38.1 133.3
+0.041288 0.0 38.1 171.6
+0.043649 38.1 38.1 171.6
+0.089380 0.0 38.1 171.6
 ```
 
-**HOSTNAME-PROCESSID-CudaHostPinned.memspace_usage**
-```
+**`HOSTNAME-PID-CudaHostPinned.memspace_usage`**
+
+```text
 # Space CudaHostPinned
 # Time(s)  Size(MB)   HighWater(MB)   HighWater-Process(MB)
-0.311749 0.0 0.0 81.8
-0.335289 38.1 38.1 120.0
-0.368485 0.0 38.1 158.1
-0.400073 38.1 38.1 158.1
-0.433218 0.0 38.1 158.1
+0.029842 38.1 38.1 171.4
+0.034028 0.0 38.1 171.6
+0.077285 38.1 38.1 171.6
+0.081529 0.0 38.1 171.6
 ```
 
+## Notes and Limitations
 
-Here, the information shown is Time, Size, HighWater and HighWater-Process. The Size is total memory of the Kokkos allocations. HighWater is the maximum so far of that Kokkos allocation. A high water mark is the maximum amount of memory that has been utilized from a memory allocation, often referred to as the maximum resident set size (max RSS). The HighWater-process is the maximum RSS as defined by Linux for the process.
+- The tool tracks only Kokkos allocation and deallocation utilization per memory space; it does not register `kokkosp_begin_deep_copy` / `kokkosp_end_deep_copy` callbacks and does not report memory transferred between memory spaces.
+- Each allocation and deallocation appends a 24-byte tuple (`std::tuple<double, uint64_t, double>`) to an in-memory vector for that memory space, which is flushed to disk only during `Kokkos::finalize()`.
+- The implementation uses fixed-size tables for memory spaces (`space_name[16][64]`), supporting at most 16 distinct memory spaces with names up to 64 characters.
+- `HighWater-Process(MB)` converts `getrusage(RUSAGE_SELF, ...)` `ru_maxrss` assuming Linux kilobyte units; on macOS, where `ru_maxrss` is reported in bytes, that column is under-reported by a factor of 1024.
+- This tool cannot be usefully chained behind `kp_kokkos_sampler` or `kp_kernel_filter` because those tools forward only kernel/single begin and end callbacks, not allocation or deallocation callbacks.
+
+## Source Location
+
+The tool is defined under `profiling/memory-usage/` in the `kokkos-tools` tree. The primary implementation file is `profiling/memory-usage/kp_memory_usage.cpp`, which also uses `profiling/memory-events/kp_timer.hpp`.
