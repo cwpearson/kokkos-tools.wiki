@@ -1,8 +1,5 @@
 ## **[[Home|Home]]:**
 
-### Introduction
-+ **[[Profiling Hooks|Profiling Hooks]]**
-
 ### Utilities
 + **[[KernelFilter|KernelFilter]]**
 + **[[KernelSampler|KernelSampler]]**
@@ -52,6 +49,8 @@
 + **[[Pull Requests| Submitting a Pull Request]]**
 
 ## Reference
+
++ **[[Profiling Hooks|Profiling Hooks]]**
 
 ### Configure / Build
 + **[[Monolithic Library Mode]]**
