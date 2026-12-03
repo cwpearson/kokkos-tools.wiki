@@ -1,80 +1,116 @@
-## Tool Description
+## Purpose
 
-VTuneFocusedConnector works very similar to the [[VTuneConnector|VTuneConnector]] tool. The only difference is that it turns profiling via vtune off outside of frames. Note that the allowable frequency for this is not extremely high. It usually should only happen every few ms. Therefore this tool is often used in conjunction with the [[KernelFilter|KernelFilter]].
+The VTune Focused Connector (`vtune-focused-connector`) instruments Kokkos kernels using Intel VTune Profiler's ITT domain/frame API (`ittnotify.h`) while pausing VTune data collection outside of active kernel frames. It calls `__itt_pause()` during initialization, calls `__itt_resume()` and `__itt_frame_begin_v3(...)` at the start of each kernel callback, calls `__itt_frame_end_v3(...)` and `__itt_pause()` at the end of each kernel callback, and calls `__itt_detach()` at finalization.
 
-The tool is located at: <https://github.com/kokkos/kokkos-tools/tree/develop/profiling/vtune-focused-connector>
+Because pausing and resuming VTune collection carries overhead when invoked at high frequency, this connector is primarily intended to be used as the child tool behind [KernelFilter](KernelFilter) or [KernelSampler](KernelSampler) so that VTune collection is enabled only for a selected subset of kernels.
 
-## Compilation
+## Build
 
-The Makefile needs to know where VTune's home directory is. Other than that simply type "make" inside the source directory. When compiling for specific platforms modify the simple Makefile to use the correct compiler and link flags. 
+To build `kp_vtune_focused_connector` with CMake, set `VTUNE_HOME` in the environment or pass `-DVTune_ROOT=/path/to/vtune` to CMake so `find_package(ITT REQUIRED)` can locate `include/ittnotify.h` and `lib64/libittnotify.a` (or `lib32/libittnotify.a`):
 
-## Usage
-
-This is a standard tool which does not yet support tool chaining. Modify your VTune run environment to include:
-
-```
-KOKKOS_TOOLS_LIBS={PATH_TO_TOOL_DIRECTORY}/kp_vtune_focused_connector.so
+```bash
+cmake -S . -B build -DVTune_ROOT=/path/to/intel/oneapi/vtune/latest
+cmake --build build --parallel --target kp_vtune_focused_connector kp_kernel_filter
 ```
 
-When using it in conjunction with [[KernelFilter|KernelFilter]], you must provide a filter file:
+This produces:
 
+- `libkp_vtune_focused_connector.so` (in `build/profiling/vtune-focused-connector/`)
+- `libkp_kernel_filter.so` (in `build/common/kernel-filter/`)
+
+When monolithic single-library mode (`-DKokkosTools_ENABLE_SINGLE=ON`) is enabled alongside `VTune_ROOT`, this connector is also compiled into `libkokkostools.so` under the profiler name `vtune-focused-connector`.
+
+## Use
+
+To use `vtune-focused-connector` alone, set `KOKKOS_TOOLS_LIBS` to `libkp_vtune_focused_connector.so`:
+
+```bash
+export KOKKOS_TOOLS_LIBS=/path/to/build/profiling/vtune-focused-connector/libkp_vtune_focused_connector.so
+vtune -collect hotspots -- ./application COMMANDS
 ```
-export KOKKOSP_KERNEL_FILTER=kernels.lst
-export KOKKOS_TOOLS_LIBS="{PATH_TO_TOOL_DIRECTORY}/kernel-filter/kp_kernel_timer.so;{PATH_TO_TOOL_DIRECTORY}/vtune-focused-connector/kp_vtune_focused_connector.so"
-./application COMMANDS
-```
 
-You must put double quotes around the right-hand side of the `export KOKKOS_TOOLS_LIBS=...` expression.  Otherwise, bash will interpret the semicolon as the end of the expression, and attempt to run the second .so file as an executable (likely resulting in a segmentation fault, as it's not a proper executable). 
+To focus VTune collection on specific kernels using [KernelFilter](KernelFilter), create a filter file (such as `kernels.lst`) containing ECMAScript regular expressions matching the target kernel names:
 
-This tool's additional memory footprint is dwarfed by the memory usage of VTune during profiling.   
-
-## Output
-
-Switch to the domain/frame based view inside of VTune to analyze your applications kernel focused.  
-
-### Example Output
-
-Consider the following code:
-```C++
-#include<Kokkos_Core.hpp>
-
-int main(int argc, char* argv[]) {
-  Kokkos::initialize(argc,argv);
-  int N = 100000000;
-  
-  Kokkos::View<double*> a("A",N);
-  Kokkos::View<double*> b("B",N);
-  Kokkos::View<double*> c("C",N);
-  
-  Kokkos::parallel_for(N, KOKKOS_LAMBDA (const int& i) {
-    a(i) = 1.0*i;
-    b(i) = 1.5*i;
-    c(i) = 0.0;
-  });
-  
-  double result = 0.0;
-  for(int k = 0; k<50; k++) {
-    
-    Kokkos::parallel_for("AXPB", N, KOKKOS_LAMBDA (const int& i) {
-      c(i) = 1.0*k*a(i) + b(i);
-    });
-    
-    double dot;
-    Kokkos::parallel_reduce("Dot", N, KOKKOS_LAMBDA (const int& i, double& lsum) {
-      lsum += c(i)*c(i);
-    },dot);
-    result += dot;
-  
-  }
-  printf("Result: %lf\n",result);
-  Kokkos::finalize();
-}
-```
-We now run VTune using with this tool and the [[KernelFilter|KernelFilter]] using the following filter list:
-```
+```text
 AX(.*)
 Dot
 ```
-Here is a screenshot in VTune of the Bottom-up Frame/Domain view. The Kernel names are used for the domains, and individual calls with the same name are frames in that domain. Note how after an initial phase profiling halts. At the beginning of the pause the profiling tool is initialized and VTune profiling is turned off. It is turned on when the application enters either of the two matching kernels.
+
+Then set `KOKKOSP_KERNEL_FILTER` and chain `libkp_kernel_filter.so` in front of `libkp_vtune_focused_connector.so` in `KOKKOS_TOOLS_LIBS`:
+
+```bash
+export KOKKOSP_KERNEL_FILTER=kernels.lst
+export KOKKOS_TOOLS_LIBS="/path/to/build/common/kernel-filter/libkp_kernel_filter.so;/path/to/build/profiling/vtune-focused-connector/libkp_vtune_focused_connector.so"
+vtune -collect hotspots -- ./application COMMANDS
+```
+
+Be sure to quote the `KOKKOS_TOOLS_LIBS` value so the shell does not treat `;` as a command separator.
+
+The connector currently records:
+
+- `parallel_for` (ITT domain `ParallelFor.<name>`)
+- `parallel_reduce` (ITT domain `ParallelReduce.<name>`)
+- `parallel_scan` (ITT domain `ParallelScan.<name>`)
+
+In the Intel VTune GUI, switch to the **Bottom-up** view and group by **Frame Domain / Frame** to inspect the focused kernel frames.
+
+## Example Output
+
+Consider the following code:
+
+```cpp
+#include <Kokkos_Core.hpp>
+#include <cstdio>
+
+int main(int argc, char* argv[]) {
+  Kokkos::initialize(argc, argv);
+  {
+    int N = 100000000;
+
+    Kokkos::View<double*> a("A", N);
+    Kokkos::View<double*> b("B", N);
+    Kokkos::View<double*> c("C", N);
+
+    Kokkos::parallel_for(
+        N, KOKKOS_LAMBDA(const int& i) {
+          a(i) = 1.0 * i;
+          b(i) = 1.5 * i;
+          c(i) = 0.0;
+        });
+
+    double result = 0.0;
+    for (int k = 0; k < 50; k++) {
+      Kokkos::parallel_for(
+          "AXPB", N, KOKKOS_LAMBDA(const int& i) {
+            c(i) = 1.0 * k * a(i) + b(i);
+          });
+
+      double dot;
+      Kokkos::parallel_reduce(
+          "Dot", N,
+          KOKKOS_LAMBDA(const int& i, double& lsum) {
+            lsum += c(i) * c(i);
+          },
+          dot);
+      result += dot;
+    }
+    printf("Result: %lf\n", result);
+  }
+  Kokkos::finalize();
+}
+```
+
+When run under VTune with `KernelFilter` and `VTuneFocusedConnector` using the `kernels.lst` filter above (`AX(.*)` and `Dot`), VTune collection is paused during `Kokkos::initialize()` and only resumed during executions of the matching `AXPB` and `Dot` kernels:
 
 ![VTuneDomainFrame](figures/VTuneFocusedExample.png)
+
+## Notes and Limitations
+
+- `vtune-focused-connector` is not itself a parent chaining tool (it does not load further child libraries), but it is designed to be loaded as the child tool of `KernelFilter` or `KernelSampler`.
+- Only `parallel_for`, `parallel_reduce`, and `parallel_scan` callbacks are instrumented. `single`, `pushRegion` / `popRegion`, profile sections, fences, memory allocations/deallocations, and deep copies are not recorded by this connector.
+- Pausing and resuming VTune collection (`__itt_pause()` / `__itt_resume()`) on every kernel launch can add noticeable overhead if kernels are very short and frequent; use `KernelFilter` or `KernelSampler` to limit collection frequency.
+- If `VTUNE_HOME` (environment variable) and `VTune_ROOT` (CMake cache variable) are both unset, CMake skips building `kp_vtune_focused_connector`.
+
+## Source Location
+
+The tool is defined under `profiling/vtune-focused-connector/` in the `kokkos-tools` tree. The primary implementation files are `profiling/vtune-focused-connector/kp_vtune_focused_connector.cpp` and `profiling/vtune-focused-connector/kp_vtune_focused_connector_domain.h`.
