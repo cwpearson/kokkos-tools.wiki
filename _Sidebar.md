@@ -42,5 +42,10 @@
 + **[[Submitting Issues|Kokkos Tools Issues]]**
 + **[[Pull Requests| Submitting a Pull Request]]**
 
+## Reference
+
+### Configure / Build
++ **[[Monolithic Library Mode]]**
+
 ## Explanation
 + **[[Tool Chaining]]**
