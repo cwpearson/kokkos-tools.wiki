@@ -54,6 +54,7 @@
 + **[[Tool Chaining]]**
 
 ## Tutorials
++ **[[Auto-tuning]]**
 
 ## How-To Guides
 
