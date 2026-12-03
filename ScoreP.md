@@ -1,12 +1,8 @@
+> **Note:** Score-P support for Kokkos is an **external integration** provided by the [Score-P](https://www.vi-hps.org/projects/score-p/) measurement infrastructure rather than an in-tree `kokkos-tools` library target.
 
-ScoreP (score-p.org) is a performance measurement infrastructure for parallel application programs. The ScoreP Kokkos Tools connector is a TPL library of Kokkos Tools that offers ScoreP's capabilities to Kokkos applications. The Kokkos Tools connector invokes ScoreP's functions in the callbacks corresponding to Kokkos library functions, e.g., `Kokkos::parallel_for()`. 
+Score-P is a performance measurement infrastructure for parallel applications that supports profiling and event tracing across MPI, OpenMP, CUDA, HIP, and Kokkos. Score-P implements the Kokkos profiling callbacks (such as `Kokkos::parallel_for`, `Kokkos::parallel_reduce`, `Kokkos::parallel_scan`, regions, and memory events) directly within Score-P's measurement libraries.
 
-# Online Resources 
+## Online Resources
 
-One can find tutorials and documentation for ScoreP here: 
-
-https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/latest/html/measurement.html
-
-The following tutorial provides more information on how to use ScoreP to profile Kokkos applications: 
-
-https://www.olcf.ornl.gov/wp-content/uploads/2021/06/ToolsTutorialOLCF.pptx.pdf
+* Score-P documentation (including Kokkos measurement support): <https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/latest/html/measurement.html>
+* OLCF Kokkos Tools and Score-P tutorial slides: <https://www.olcf.ornl.gov/wp-content/uploads/2021/06/ToolsTutorialOLCF.pptx.pdf>
