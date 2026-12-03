@@ -1,0 +1,2 @@
+Kokkos itself directly `dlopens` only the first semicolon-separated library in `KOKKOS_TOOLS_LIBS` or `--kokkos-tools-libs`. Specifying multiple libraries only has an effect when the first library explicitly implements child-tool loading, for example, `libkp_kernel_filter.so` or `libkp_kokkos_sampler.so`.
+A library is not required to forward every single event, for example, kernel-filter only forwards `parallel_for`, `parallel_reduce`, `parallel_scan`, `single`, and initialize/finalize.
