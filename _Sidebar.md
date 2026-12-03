@@ -26,6 +26,9 @@
 + **[[roctxConnector]]**
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
++ **[[PAPIConnector]]**
++ **[[VariorumConnector]]**
++ **[[SystemTapConnector]]**
 + **[[Timemory|Timemory]]**
 + **[[ScoreP|ScoreP]]**
 
