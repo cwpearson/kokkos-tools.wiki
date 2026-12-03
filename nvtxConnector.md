@@ -1,64 +1,166 @@
-# Summary 
+## Purpose
 
-NVIDIA Nsight profiling tools are commonly used to profile and debug CUDA programs on NVIDIA GPUs. When running a Kokkos parallel application program with the CUDA backend (run on an NVIDIA GPU), how can one obtain that same profiling and debugging information in a way that is meaningful _with respect to the Kokkos application program_? The Kokkos Tools `nvtx-connector` provides a solution to this. 
+NVTX Connector (`nvtx-connector`) forwards Kokkos profiling callbacks to the NVIDIA Tools Extension (NVTX) API so that NVIDIA Nsight Systems (`nsys`) and NVIDIA Nsight Compute (`ncu`) display application-level Kokkos kernel, region, section, event, and fence names rather than mangled C++ template names.
 
-You can find the Kokkos Tools nvtx-connector at:
+When a kernel or profiling region begins, the connector pushes an NVTX range with the user-supplied Kokkos label, and when it ends, the connector pops that range. Profile sections, explicit fences, and profile events are also mapped to NVTX start/end ranges and markers.
 
-<https://github.com/kokkos/kokkos-tools/tree/develop/profiling/nvtx-connector>
+## Build
 
-# Purpose
+Building `kp_nvtx_connector` requires:
 
-When applying NVIDIA Nsight tools directly to a Kokkos parallel program, the output will give mangled names of Kokkos lbirary functions invoked. This is not meaningful or insightful to the user. The purpose of the Kokkos Tools nvtx-connector is to resolve mangling of names so that users can easily associate with each Kokkos kernel invoked the corresponding NVIDIA's Nsight profiling and debugging generated. 
+- A Kokkos installation configured with the CUDA backend (`Kokkos_ENABLE_CUDA=ON`), passed to CMake via `-DKokkos_ROOT=<path>` or `-DKokkos_DIR=<path>`.
+- The NVIDIA CUDA Toolkit (`CUDAToolkit`), providing the NVTX3 headers (`nvtx3/nvToolsExt.h`).
 
-# Functionality
+Configure and build the target with CMake:
 
-The tool redirects Kokkos Tools event callbacks to NVIDIA's Nsight compute profiling and profiling tools when using CUDA device backend of Kokkos. The tool does so by invoking nvtxPush/Push Region('name') for the begin/end callback respectively, where the kernel name is the name given by user, e.g., `Kokkos::parallel_for("myGreatParallelFor", A, 102)`, the name myGreatParallelFor would show up in the NVIDIA insight profile. 
-
-In this way, profiles are shown with respect to Kokkos library function names as opposed to the mangled names that would otherwise be shown when using nvtx directly on Kokkos parallel program run on an NVIDIA GPU: this offers a more meaningful and easier to interpret profiling to the Kokkos user.
-
-# Building
-
-There are two ways to build the nvtx-connector: (1) using `make` to create the library in the src directory and (2) using `cmake` to create the library in your specified install directory. The method using `cmake` build system is the recommended approach to building the connector. 
-
-
-## Using `make` 
-To use the Makefile, simply go to the source code directory for nvtx-connector from the top-level Kokkos Tools directory, and then type `make`. This will generate the nvtx-connector  dynamic library file (.so on most machines and .dylib on Mac) within that source code directory. Specifically,
-
-1. On the command-line type `cd profiling/nvtx-connector;`
-
-2. Go into the Makefile and check that the compiler being used is available and the one that you want, e.g., `nvcc`, `gcc`. If it is not using the correct compiler, change it. 
-
-3. Finally, type `make;` which generates `kp_nvtx_connector.so` in this directory. 
-
-__Notes__: 
-* You may have type `make clean` before `make` if you have made modifications to your Kokkos Tools connector kp_nvtx_connector.cpp.
-
-* The Makefile is only touching the file kp_nvtx_connector.cpp and kp_nvtx_connector_domain.h` in this directory.
-
-
-## Using `cmake`
-
-
-Note that this will require that you have a directory with Kokkos installation with a CUDA backend. When building with cmake, you should ensure you have passed to `Kokkos_DIR` the path to the Kokkos installation which has that CUDA backend.  The Kokkos Tools cmake checks whether `Kokkos_ENABLE_CUDA` is set in order to enable to the nvtx-connector.
-
-# Usage 
-
-To use this connector, you must have an application that uses the Kokkos CUDA device backend. Note that the host backend can be serial, OpenMP or C++ threads. NVIDIA Nsight profiling can profile both the host and device backend. With this type:
-
+```bash
+cmake -S . -B build -DKokkos_ROOT=${KOKKOS_INSTALL_PREFIX}
+cmake --build build --parallel --target kp_nvtx_connector
 ```
-export KOKKOS_TOOLS_LIBS=${INSTALL_Path_to_KTOOLS}/libkp_nvtx_connector.so
-ncu -o prof myKokkosApp.exe -t nvtx
-``` 
 
-Alternatively, you can run NVIDIA NSight profiling by type: 
+This produces the shared library `libkp_nvtx_connector.so` (located under `build/profiling/nvtx-connector/libkp_nvtx_connector.so` in the build tree, or `${KOKKOS_TOOLS_INSTALL_PREFIX}/lib/libkp_nvtx_connector.so` when installed).
 
+When `KokkosTools_ENABLE_SINGLE=ON` is enabled, this connector is also compiled into the monolithic `libkokkostools` library under the profiler name `nvtx-connector`.
+
+## Use
+
+Load the library via `KOKKOS_TOOLS_LIBS` (or `--kokkos-tools-libs`) and run your application under NVIDIA Nsight Systems (`nsys`) or NVIDIA Nsight Compute (`ncu`):
+
+```bash
+export KOKKOS_TOOLS_LIBS=${KOKKOS_TOOLS_INSTALL_PREFIX}/lib/libkp_nvtx_connector.so
+nsys profile -t cuda,nvtx -o report ./application
 ```
-ncu profile myKokkosApp.exe --kokkos-tools-libs=${INSTALL_Path_to_KTOOLS}/libkp_nvtx_connector.so
-``` 
+
+Or with NVIDIA Nsight Compute:
+
+```bash
+export KOKKOS_TOOLS_LIBS=${KOKKOS_TOOLS_INSTALL_PREFIX}/lib/libkp_nvtx_connector.so
+ncu --nvtx -o report ./application
+```
+
+Alternatively, pass `--kokkos-tools-libs` directly to the Kokkos application:
+
+```bash
+nsys profile -t cuda,nvtx -o report ./application --kokkos-tools-libs=${KOKKOS_TOOLS_INSTALL_PREFIX}/lib/libkp_nvtx_connector.so
+```
+
+### Supported Callbacks and NVTX Mapping
+
+The current implementation instruments the following Kokkos profiling callbacks:
+
+- `kokkosp_init_library`: prints an initialization banner. When `KOKKOS_TOOLS_GLOBALFENCES` is set in the environment, names the calling OS thread `"Application Main Thread"` with `nvtxNameOsThread` and emits an NVTX marker `"Kokkos::Initialization Complete"` with `nvtxMarkA`.
+- `kokkosp_finalize_library`: prints a finalization banner and emits an NVTX marker `"Kokkos::Finalization Complete"` with `nvtxMarkA`.
+- `parallel_for`, `parallel_reduce`, and `parallel_scan` (`kokkosp_begin_parallel_*` / `kokkosp_end_parallel_*`): pushes an NVTX range with `nvtxRangePush(name)` on begin and pops it with `nvtxRangePop()` on end.
+- `Kokkos::Profiling::pushRegion` / `popRegion` (`kokkosp_push_profile_region` / `kokkosp_pop_profile_region`): pushes an NVTX range with `nvtxRangePush(regionName)` on push and pops it with `nvtxRangePop()` on pop.
+- Profile sections (`kokkosp_create_profile_section`, `kokkosp_start_profile_section`, `kokkosp_stop_profile_section`): records the section label on creation, starts an asynchronous NVTX range with `nvtxRangeStartA(label)` on start, and ends it with `nvtxRangeEnd(id)` on stop.
+- Profile events (`kokkosp_profile_event`): emits an instantaneous NVTX marker with `nvtxMarkA(name)`.
+- Execution space fences (`kokkosp_begin_fence` / `kokkosp_end_fence`): starts an NVTX range with `nvtxRangeStartA(name)` on begin and ends it with `nvtxRangeEnd(id)` on end. Internal tool fences whose names contain `"Kokkos Profile Tool Fence"` are filtered out and ignored.
+
+Callbacks for `Kokkos::single` (`kokkosp_begin_single` / `kokkosp_end_single`), `kokkosp_destroy_profile_section`, memory allocations/deallocations, and deep copies are not implemented by this connector.
+
+### Environment Variables
+
+- `KOKKOS_TOOLS_GLOBALFENCES`: controls whether the connector requests global fencing around profiling callbacks (`0` disables global fencing; any non-zero integer enables it). When set in the environment during `kokkosp_init_library`, it also enables naming the main OS thread `"Application Main Thread"` and emitting the `"Kokkos::Initialization Complete"` NVTX marker.
+
+```bash
+export KOKKOS_TOOLS_LIBS=${KOKKOS_TOOLS_INSTALL_PREFIX}/lib/libkp_nvtx_connector.so
+export KOKKOS_TOOLS_GLOBALFENCES=1
+nsys profile -t cuda,nvtx --stats=true -o report ./application
+```
+
+### Produced Outputs and Post-Processing
+
+The connector itself only prints initialization and finalization banners to `stdout`; trace and profile files (such as `.nsys-rep`, `.sqlite`, or `.ncu-rep`) are generated by the NVIDIA profiling tool (`nsys` or `ncu`) and can be inspected with `nsys-ui`, `nsys stats`, `ncu-ui`, or `ncu --import`.
+
+## Example Output
+
+Consider the following Kokkos program (`trace_example.cpp`):
+
+```cpp
+#include <Kokkos_Core.hpp>
+#include <cstdio>
+
+int main(int argc, char* argv[]) {
+  Kokkos::initialize(argc, argv);
+  {
+    const int N = 100000;
+    Kokkos::View<double*> a("A", N);
+    Kokkos::View<double*> b("B", N);
+    auto h_a = Kokkos::create_mirror_view(Kokkos::HostSpace(), a);
+
+    Kokkos::Profiling::pushRegion("setup");
+    Kokkos::parallel_for(
+        "init_a", N, KOKKOS_LAMBDA(const int i) { a(i) = 1.0 * i; });
+    Kokkos::deep_copy(b, a);
+    Kokkos::deep_copy(h_a, a);
+    Kokkos::Profiling::popRegion();
+
+    Kokkos::Profiling::pushRegion("compute");
+    double sum = 0.0;
+    Kokkos::parallel_reduce(
+        "dot_ab", N,
+        KOKKOS_LAMBDA(const int i, double& lsum) { lsum += a(i) * b(i); },
+        sum);
+    Kokkos::Profiling::popRegion();
+
+    printf("Sum: %.1f (h_a[1]=%.1f)\n", sum, h_a(1));
+  }
+  Kokkos::finalize();
+  return 0;
+}
+```
+
+Running this program under `nsys profile` with `libkp_nvtx_connector.so`:
+
+```bash
+KOKKOS_TOOLS_LIBS=/path/to/kokkos-tools-install/lib/libkp_nvtx_connector.so \
+  nsys profile --stats=true -t cuda,nvtx -o nvtx_report ./trace_example
+```
+
+produces the following console output and `nvtx_sum` summary table:
+
+```text
+-----------------------------------------------------------
+KokkosP: NVTX Analyzer Connector (sequence is 0, version: 20261022)
+-----------------------------------------------------------
+Sum: 333328333350000.0 (h_a[1]=1.0)
+-----------------------------------------------------------
+KokkosP: Finalization of NVTX Connector. Complete.
+-----------------------------------------------------------
+...
+Executing 'nvtx_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)   Style                                                   Range                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  --------  ----------------------------------------------------------------------------------------------------
+     37.5           504509          1  504509.0  504509.0    504509    504509          0.0  PushPop   :setup                                                                                              
+     27.8           373353          1  373353.0  373353.0    373353    373353          0.0  PushPop   :init_a                                                                                             
+     22.3           300175          1  300175.0  300175.0    300175    300175          0.0  PushPop   :Kokkos::View::initialization [A_mirror] via memset                                                 
+      4.0            54162          1   54162.0   54162.0     54162     54162          0.0  PushPop   :compute                                                                                            
+      3.7            49724          1   49724.0   49724.0     49724     49724          0.0  PushPop   :dot_ab                                                                                             
+      0.9            11712          1   11712.0   11712.0     11712     11712          0.0  PushPop   :Kokkos::View::initialization [A] via memset                                                        
+      0.7             9829          1    9829.0    9829.0      9829      9829          0.0  StartEnd  :Kokkos::Impl::ParallelReduce<Cuda, RangePolicy>::execute: Result Not Device Accessible             
+      0.6             8135          2    4067.5    4067.5      2224      5911       2607.1  StartEnd  :SharedAllocationRecord<Kokkos::CudaSpace, void>::SharedAllocationRecord(): fence after copying hea…
+      0.6             7945          1    7945.0    7945.0      7945      7945          0.0  PushPop   :Kokkos::View::initialization [B] via memset                                                        
+      0.5             6903          3    2301.0    2885.0       401      3617       1685.7  StartEnd  :Kokkos::View::initialization via memset                                                            
+      0.5             6523          4    1630.8    1247.5       301      3727       1573.4  StartEnd  :Kokkos::deep_copy: copy between contiguous views, pre view equality check                          
+      0.4             5981          4    1495.3    1257.5       350      3116       1364.8  StartEnd  :Kokkos::deep_copy: copy between contiguous views, post deep copy fence                             
+      0.3             3507          2    1753.5    1753.5       651      2856       1559.2  StartEnd  :Kokkos::HostSpace::impl_deallocate before free                                                     
+      0.1             1132          1    1132.0    1132.0      1132      1132          0.0  StartEnd  :Kokkos::parallel_reduce: fence due to result being value, not view                                 
+```
+
+## Notes and Limitations
+
+- The CMake build only enables `profiling/nvtx-connector` when the configured Kokkos installation has `Kokkos_ENABLE_CUDA=ON`.
+- In `kp_nvtx_connector.cpp`, `kokkosp_request_tool_settings` reads the static `tool_globfences` flag, while `KOKKOS_TOOLS_GLOBALFENCES` is parsed inside `kokkosp_init_library`. Because Kokkos invokes `kokkosp_request_tool_settings` before `kokkosp_init_library`, `settings->requires_global_fencing` evaluates to `false` at tool-settings request time regardless of `KOKKOS_TOOLS_GLOBALFENCES`.
+- `kokkosp_begin_fence` filters out fences whose label contains `"Kokkos Profile Tool Fence"` so that tool-induced fences do not clutter the NVTX timeline.
+- `Kokkos::single`, `kokkosp_destroy_profile_section`, deep copies (apart from any internal Kokkos fences they trigger), and memory allocation/deallocation callbacks are not instrumented.
+
+## Source Location
+
+The tool is defined under `profiling/nvtx-connector/` in the `kokkos-tools` tree. The primary implementation file is `profiling/nvtx-connector/kp_nvtx_connector.cpp`.
 
 
+## External References
 
-
-
-For more detailed information on NSight Systems ncu, check out the documentation at developer.nvidia.com/Nsight-compute/. You can also find an informative tutorial from July 2023 from LRZ at: https://doku.lrz.de/files/29609547/36864865/1/1689006900610/Intro_Nsight+Systems.pdf. 
+For more detailed information on NSight Systems ncu, check out the documentation at https://developer.nvidia.com/Nsight-compute/. You can also find an informative tutorial from July 2023 from LRZ at: https://doku.lrz.de/files/29609547/36864865/1/1689006900610/Intro_Nsight+Systems.pdf. 
 
