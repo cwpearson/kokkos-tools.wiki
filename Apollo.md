@@ -1,4 +1,5 @@
-> [!WARNING] The Apollo connector is an **external integration** maintained in the upstream [LLNL/apollo](https://github.com/LLNL/apollo) repository.
+> [!WARNING] 
+> The Apollo connector is an **external integration** maintained in the upstream [LLNL/apollo](https://github.com/LLNL/apollo) repository.
 
 Apollo provides machine-learning-guided runtime autotuning for Kokkos execution parameters through the Kokkos autotuning interface (`Kokkos_ENABLE_TUNING=ON`).
 
