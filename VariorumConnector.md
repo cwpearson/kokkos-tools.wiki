@@ -6,7 +6,7 @@ On the begin and end callbacks of `parallel_for`, `parallel_reduce`, and `parall
 
 ## Build
 
-Building `kp_variorum_connector` requires an installed Variorum package (which also provides the Jansson JSON library headers and targets).
+Building `kp_variorum_connector` requires an installed Variorum package.
 
 Configure CMake with `-DKokkosTools_ENABLE_VARIORUM=ON` and specify the Variorum installation prefix via `-DVariorum_ROOT=<path>` (or the `VARIORUM_ROOT` environment variable, where `<Variorum_ROOT>/lib/cmake` contains the Variorum CMake package configuration):
 
