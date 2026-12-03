@@ -19,7 +19,7 @@
 + **[[ChromeTracing]]**
 + **[[PerfettoConnector]]**
 
-### 3rd Party Profiling Tool Hooks
+### 3rd Party Tool Integration
 
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[nvtxFocusedConnector|nvtxFocusedConnector]]**
