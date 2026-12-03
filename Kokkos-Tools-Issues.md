@@ -9,14 +9,7 @@ Please make sure that each Github defines a single self-contained problem. For e
 
 # Submitting or Contributing to a PR to Kokkos Tools (Fixing the Problem)
 
-Each Github Issue of Kokkos Tools should (eventually) have a PR associated with it. When submitting a PR for Kokkos Tools repo, explain the problem you are solving and your approach to it, with the text 'Fixes PR #42' if the Kokkos Tools PR is #42. 
-
-*Important*: A PR to the Kokkos tools repo is always against the `develop` branch. 
-
-Each PR needs at least one reviewer (and in some cases two) from the Kokkos Tools developers team for it to be merged. (This process of reviewing and finally approving can take on the order of weeks, but the developers will assign your PR to reviewers within 2-3 days and start reviewing it by then). 
-
-You should also run clang-format-8 on your local machine before submitting a PR in order for the CI checks to pass. 
-
+Guidance for opening and contributing to pull requests is documented on the dedicated wiki page [Submitting a Pull Request](https://github.com/kokkos/kokkos-tools/wiki/Submitting-a-Pull-Request).
 
 ## Building your own Tool
 
