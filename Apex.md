@@ -58,7 +58,3 @@ For full details on APEX environment variables, Active Harmony search strategies
 
 - Building `tpls/apex` from the submodule requires initializing the submodule (`git submodule update --init tpls/apex`) and network or local access for any external dependencies fetched by APEX (such as Binutils or Active Harmony) when they are not pre-installed.
 - Runtime autotuning callbacks are only looked up and invoked by Kokkos when Kokkos was built with `-DKokkos_ENABLE_TUNING=ON`.
-
-## Source Location
-
-APEX build integration in `kokkos-tools` is defined in the top-level `CMakeLists.txt` (`KokkosTools_ENABLE_APEX`, lines 241–276) and the submodule entry `tpls/apex`.
