@@ -17,6 +17,7 @@
 + **[[SimpleKernelTimer|SimpleKernelTimer]]**
 + **[[KernelLogger|KernelLogger]]**
 + **[[ChromeTracing]]**
++ **[[PerfettoConnector]]**
 
 ### 3rd Party Profiling Tool Hooks
 
