@@ -1,31 +1,34 @@
+> [!WARNING]
+> The following documentation is for an external integration and is provided on a best-effort basis.
 
-# Summary 
-  The Lightweight Data Monitoring System (LDMS) is a health monitoring system to monitor performance of an HPC System, where an HPC system is defined as set of independent applications running on a particular supercomputer or supercomputing platform. LDMS is actively developed at Sandia National Laboratories and used across Leadership Computing Facilities each of which are associated with a U.S. Department of Energy Laboratory, e.g., OLCF. 
+## Summary
 
+The Lightweight Distributed Metric Service (LDMS) is a low-overhead system-monitoring framework developed at Sandia National Laboratories and deployed across HPC systems to collect node- and job-level telemetry.
 
-Due to very large amounts of data gathered, often 10s of TB per day, the LDMS Kokkos Tools connector should be used with the sampler utility of Kokkos tools to extract profiling data samples from a Kokkos application program. 
+Because system-wide monitoring can generate tens of terabytes of data per day, an LDMS Kokkos connector is intended to be paired with [KernelSampler](KernelSampler) (`libkp_kokkos_sampler.so`) so that only sampled Kokkos kernel invocations emit telemetry messages to LDMS.
 
-# Key Features
+## External Resources
 
-   * Collected LDMS data is already on node, and queryable, with little to no overhead.
+* OVIS / LDMS repository: <https://github.com/ovis-hpc/ovis>
+* LDMS documentation and quickstart guide: <https://ovis-hpcreadthedocs.readthedocs.io/en/latest/>
+* Grafana visualization documentation: <https://ovis-hpcreadthedocs.readthedocs.io/en/latest/grafanapanel.html>
 
-# Getting Started 
-  * LDMS can be cloned and installed here: https://github.com/ovis-hpc/ovis
-  * Information and Quickstart guide can be found here: https://ovis-hpcreadthedocs.readthedocs.io/en/latest/
+## Sampler and Connector Environment Variables
 
-# Configuring the Sampler 
-  * The following environment variables can be adjusted by users in their run scripts, for example:
-    ```
-      export KOKKOS_TOOLS_SAMPLER_SKIP=4
-      export KOKKOS_TOOLS_SAMPLER_PROB=20.6
-      export KOKKOS_LDMS_VERBOSE=0
-    ```
-  * The tool's environment variable `KOKKOS_TOOLS_SAMPLER_PROB` sets the sampling rate of kernel function calls. It is associated with the sampler utility to be used in conjunction with the LDMS connector. The default is set to 1%. Currently, one can use either the sampler skip rate or the sampler probability. 
-  * The tool's environment variable `KOKKOS_LDMS_VERBOSE` prints all Kokkos messages that are sent to LDMS to an output file when set to a non-zero integer. 
+When using an external LDMS Kokkos connector behind `libkp_kokkos_sampler.so`:
 
-# Storage of Sampled Data
+```bash
+export KOKKOS_TOOLS_SAMPLER_SKIP=4
+export KOKKOS_TOOLS_SAMPLER_PROB=20.6
+export KOKKOS_LDMS_VERBOSE=0
+```
+
+* `KOKKOS_TOOLS_SAMPLER_PROB` / `KOKKOS_TOOLS_SAMPLER_SKIP`: configure the `kokkos-sampler` utility (`KOKKOS_TOOLS_SAMPLER_PROB` takes precedence over `KOKKOS_TOOLS_SAMPLER_SKIP` if both are set; see [KernelSampler](KernelSampler) for current sampler defaults).
+* `KOKKOS_LDMS_VERBOSE`: when set to a non-zero integer in the external LDMS connector, logs Kokkos messages sent to LDMS to an output file.
+
+## Storage of Sampled Data
 All collected data by LDMS are stored in the built storage system (DSOS) provided in the LDMS setup tutorials above. 
 
-# Visualization of Sampled Data
+## Visualization of Sampled Data
 
 Data can be visualized using Grafana. Information about setting up and using Grafana can be found here: https://ovis-hpcreadthedocs.readthedocs.io/en/latest/grafanapanel.html. 
