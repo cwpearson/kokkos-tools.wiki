@@ -34,6 +34,7 @@
 ## External 3rd Party Integrations
 
 + **[[ScoreP|ScoreP]]**
++ **[[HPCToolkit]]**
 
 ### Automated Tuning
 + **[[Apex|Apex]]**
