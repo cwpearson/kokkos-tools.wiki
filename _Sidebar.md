@@ -50,9 +50,14 @@
 ### Performance Monitoring
 + **[[LDMS-connector|LDMS-connector]]**
 
+## Explanation
++ **[[Tool Chaining]]**
+
+## Tutorials
+
+## How-To Guides
+
 ## Contributing
 + **[[Submitting Issues|Kokkos Tools Issues]]**
 + **[[Pull Requests| Submitting a Pull Request]]**
 
-## Explanation
-+ **[[Tool Chaining]]**
