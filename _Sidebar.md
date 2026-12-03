@@ -23,7 +23,7 @@
 
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[nvtxFocusedConnector|nvtxFocusedConnector]]**
-+ **[[rocmConnector|rocmConnector]]**
++ **[[roctxConnector]]**
 + **[[VTuneConnector|VTuneConnector]]**
 + **[[VTuneFocusedConnector|VTuneFocusedConnector]]**
 + **[[Timemory|Timemory]]**
