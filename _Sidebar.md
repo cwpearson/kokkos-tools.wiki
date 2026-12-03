@@ -16,6 +16,7 @@
 + **[[Space Time Stack|Space Time Stack]]**
 + **[[SimpleKernelTimer|SimpleKernelTimer]]**
 + **[[KernelLogger|KernelLogger]]**
++ **[[ChromeTracing]]**
 
 ### 3rd Party Profiling Tool Hooks
 
