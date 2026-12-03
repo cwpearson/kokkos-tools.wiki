@@ -74,7 +74,7 @@ Open [https://ui.perfetto.dev/](https://ui.perfetto.dev/) in a web browser, clic
 
 ## Example Output
 
-Consider the following Kokkos program (`trace_example.cpp`):
+Consider the following Kokkos program:
 
 ```cpp
 #include <Kokkos_Core.hpp>
