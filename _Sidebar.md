@@ -19,7 +19,7 @@
 + **[[ChromeTracing]]**
 + **[[PerfettoConnector]]**
 
-### 3rd Party Tool Integration
+### In-tree 3rd Party Integrations
 
 + **[[nvtxConnector|nvtxConnector]]**
 + **[[nvtxFocusedConnector|nvtxFocusedConnector]]**
@@ -30,6 +30,9 @@
 + **[[VariorumConnector]]**
 + **[[SystemTapConnector]]**
 + **[[Timemory|Timemory]]**
+
+## External 3rd Party Integrations
+
 + **[[ScoreP|ScoreP]]**
 
 ### Automated Tuning
