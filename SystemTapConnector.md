@@ -6,7 +6,7 @@ The connector directory also includes example SystemTap (`.stp`) scripts for com
 
 ## Build
 
-Building `kp_systemtap_connector` is supported on Linux (it is explicitly disabled on Windows and macOS) and requires the `dtrace` user-space probe header/object generator executable (typically provided by the `systemtap-sdt-dev` or `systemtap-sdt-devel` package).
+Building `kp_systemtap_connector` is supported on Linux and requires the `dtrace` user-space probe header/object generator executable (typically provided by the `systemtap-sdt-dev` or `systemtap-sdt-devel` package).
 
 Configure CMake with `-DKokkosTools_ENABLE_SYSTEMTAP=ON` and build the `kp_systemtap_connector` target:
 
