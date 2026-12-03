@@ -20,4 +20,4 @@ You should also run clang-format-8 on your local machine before submitting a PR 
 
 ## Building your own Tool
 
-Please include a Makefile in your Kokkos Tools connector that you develop, and modify the CMakeLists.txt file to build your connector. In your connector, you should have a file .clang-format, in addition to checking that your connector works. If you have a question on which subdirectory the tool should go, (debugging, profiling, or common) please reach out to vlkale@sandia.gov or crtrott@sandia.gov, or include a comment/question in your PR on it. 
+Please include a Makefile in your Kokkos Tools connector that you develop, and modify the CMakeLists.txt file to build your connector. In your connector, you should have a file .clang-format, in addition to checking that your connector works. If you have a question on which subdirectory the tool should go, (debugging, profiling, or common) please reach out to crtrott@sandia.gov, or include a comment/question in your PR on it. 
